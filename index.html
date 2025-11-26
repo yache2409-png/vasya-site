@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Личный кабинет Васи</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#f5f6fa;
+      --card:#ffffff;
+      --border:#d5d9e4;
+      --accent:#215bff;
+      --accent-soft:#e3ecff;
+      --accent-green:#16a34a;
+      --accent-green-soft:#dcfce7;
+      --text:#111827;
+      --text-muted:#6b7280;
+      --radius-lg:14px;
+      --radius-md:10px;
+      --shadow:0 10px 30px rgba(15,23,42,.12);
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    header{
+      position:sticky;top:0;z-index:10;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:10px 16px;
+      background:rgba(248,249,252,.96);
+      border-bottom:1px solid var(--border);
+      backdrop-filter:blur(10px);
+    }
+    .brand{display:flex;align-items:center;gap:10px;}
+    .brand-mark{
+      width:30px;height:30px;border-radius:12px;
+      background:radial-gradient(circle at 20% 0,#32b768 0,#0f766e 45%,#0b1120 100%);
+      display:flex;align-items:center;justify-content:center;
+      color:#e0ffef;font-weight:600;
+      box-shadow:0 0 0 2px rgba(50,183,104,.35),0 8px 20px rgba(15,23,42,.35);
+    }
+    .brand-text{display:flex;flex-direction:column;gap:2px;}
+    .brand-title{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+    .brand-sub{font-size:12px;color:var(--text-muted);}
+    nav{display:flex;flex-wrap:wrap;gap:6px;}
+    .nav-btn{
+      border-radius:999px;border:1px solid transparent;
+      padding:6px 12px;background:transparent;
+      color:var(--text-muted);font-size:13px;
+      display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    }
+    .nav-btn span.icon{font-size:16px;}
+    .nav-btn.active{
+      background:#1d4ed8;color:#f9fafb;border-color:#1d4ed8;
+      box-shadow:0 8px 18px rgba(37,99,235,.35);
+    }
+    .nav-btn:not(.active):hover{
+      background:#fff;border-color:var(--border);color:var(--text);
+    }
+    .points-badge{
+      padding:6px 10px;border-radius:999px;
+      background:var(--accent-green-soft);
+      border:1px solid rgba(22,163,74,.4);
+      font-size:12px;display:flex;align-items:center;gap:6px;
+      white-space:nowrap;cursor:pointer;
+    }
+    .points-badge strong{font-size:14px;}
+    main{
+      max-width:1120px;margin:0 auto;
+      padding:18px 14px 26px;
+    }
+    .section{display:none;animation:fade .2s ease-out;}
+    .section.active{display:block;}
+    @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+    .section-header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      margin-bottom:14px;
+    }
+    .section-title{
+      font-size:20px;font-weight:600;
+      display:flex;align-items:center;gap:8px;
+    }
+    .section-title .icon{font-size:20px;}
+    .section-sub{font-size:13px;color:var(--text-muted);margin-top:3px;}
+    .pill{
+      padding:5px 11px;border-radius:999px;
+      background:var(--accent-soft);
+      border:1px solid rgba(33,91,255,.3);
+      font-size:11px;color:#1e3a8a;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:minmax(0,1.6fr) minmax(0,1.4fr);
+      gap:16px;
+    }
+    @media (max-width:880px){.grid-2{grid-template-columns:minmax(0,1fr);}}
+    .card{
+      background:var(--card);border-radius:var(--radius-lg);
+      border:1px solid var(--border);
+      padding:14px 16px 16px;
+      box-shadow:var(--shadow);
+    }
+    .card-header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:10px;margin-bottom:10px;
+    }
+    .card-title{font-size:15px;font-weight:600;}
+    .card-sub{font-size:12px;color:var(--text-muted);margin-top:3px;}
+    label{
+      font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;
+    }
+    input[type="text"],input[type="number"],input[type="date"],input[type="url"],select,textarea{
+      width:100%;padding:7px 9px;border-radius:var(--radius-md);
+      border:1px solid var(--border);background:#f9fafb;
+      color:var(--text);font-family:inherit;font-size:13px;outline:none;
+    }
+    textarea{min-height:70px;resize:vertical;}
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 1px rgba(33,91,255,.25);
+      background:#fff;
+    }
+    .row{display:flex;gap:10px;}
+    .row>*{flex:1;}
+    @media (max-width:640px){.row{flex-direction:column;}}
+    .btn{
+      border-radius:999px;border:none;cursor:pointer;
+      padding:8px 16px;font-size:13px;
+      display:inline-flex;align-items:center;gap:6px;
+      font-weight:500;background:var(--accent);color:#f9fafb;
+    }
+    .btn:hover{background:#1d4ed8;}
+    .btn-secondary{background:#e5e7eb;color:#111827;}
+    .btn-secondary:hover{background:#d1d5db;}
+    .btn-ghost{background:#fff;border:1px solid var(--border);color:var(--text-muted);}
+    .btn-ghost:hover{background:#f3f4f6;}
+    .btn-sm{padding:6px 12px;font-size:12px;}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+    .chip{
+      padding:4px 9px;border-radius:999px;
+      border:1px solid var(--border);background:#f3f4f6;
+      font-size:11px;cursor:pointer;color:var(--text-muted);
+    }
+    .chip.active{
+      background:var(--accent-soft);border-color:var(--accent);
+      color:#1d4ed8;
+    }
+    .micro{font-size:11px;color:var(--text-muted);}
+    .empty{font-size:12px;color:var(--text-muted);padding:6px 2px;}
+    .history-list{
+      margin-top:6px;max-height:120px;overflow-y:auto;
+      border-radius:10px;border:1px solid var(--border);
+      background:#f9fafb;padding:6px;
+    }
+    .history-item{
+      font-size:12px;padding:3px 6px;border-radius:6px;
+      display:flex;align-items:center;justify-content:space-between;
+      cursor:pointer;
+    }
+    .history-item:hover{background:#e5e7eb;}
+    .history-item.active{background:#dbeafe;color:#1d4ed8;}
+    .habit-list{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+    .habit-item{
+      display:flex;justify-content:space-between;gap:8px;
+      padding:6px 8px;border-radius:10px;
+      background:#f9fafb;border:1px solid var(--border);
+    }
+    .habit-title{font-size:13px;font-weight:500;display:flex;gap:4px;align-items:center;}
+    .habit-meta{font-size:11px;color:var(--text-muted);}
+    .habit-controls{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+    .counter-controls{display:inline-flex;align-items:center;gap:4px;font-size:12px;}
+    .counter-btn{
+      width:20px;height:20px;border-radius:999px;
+      border:1px solid var(--border);background:#fff;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;font-size:12px;
+    }
+    .counter-btn:hover{background:#e5e7eb;}
+    .calendar{
+      border-radius:14px;border:1px solid var(--border);
+      background:#f9fafb;padding:8px 10px 10px;margin-bottom:8px;
+    }
+    .calendar-header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;
+    }
+    .calendar-header button{
+      border:none;background:transparent;cursor:pointer;
+      padding:2px 6px;border-radius:999px;font-size:14px;
+    }
+    .calendar-header button:hover{background:#e5e7eb;}
+    .calendar-grid{
+      display:grid;grid-template-columns:repeat(7,1fr);
+      gap:2px;font-size:11px;
+    }
+    .calendar-day-name{text-align:center;color:var(--text-muted);padding:2px 0;}
+    .calendar-cell{
+  min-height:30px;padding:2px 3px;border-radius:8px;
+  cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;
+}
+.calendar-cell.disabled{opacity:.2;cursor:default;}
+.calendar-cell .date-num{font-size:11px;color:var(--text-muted);}
+.calendar-cell.has-entry{background:#eef2ff;border:1px solid #c7d2fe;}
+.calendar-cell.today{box-shadow:0 0 0 1px #60a5fa;background:#eff6ff;}
+.calendar-emojis{
+  font-size:12px;margin-top:2px;
+  display:flex;flex-wrap:wrap;gap:2px;line-height:1.2;
+}
+.calendar-cell.day-full{
+  background:#dcfce7;
+  border:1px solid #16a34a;
+}
+.calendar-cell.day-partial{
+  background:#fef9c3;
+  border:1px solid #eab308;
+}
+.calendar-cell.day-empty{
+  background:#eff6ff;
+  border:1px solid #60a5fa;
+}
+    .reward-list,.reward-history{
+      margin-top:6px;max-height:140px;overflow-y:auto;
+      border-radius:10px;border:1px solid var(--border);
+      background:#f9fafb;padding:6px;
+    }
+    .reward-item{
+      display:flex;justify-content:space-between;gap:8px;
+      padding:4px 6px;border-radius:6px;
+    }
+    .reward-item:nth-child(odd){background:#fff;}
+    .reward-name{font-size:13px;font-weight:500;}
+    .reward-cost{font-size:12px;color:var(--accent-green);}
+    .table-wrapper{margin-top:8px;border-radius:14px;border:1px solid var(--border);overflow:auto;background:#fff;}
+    table{width:100%;border-collapse:collapse;font-size:12px;}
+    th,td{padding:6px 7px;border-bottom:1px solid #e5e7eb;white-space:nowrap;text-align:left;}
+    thead{background:#f3f4f6;}
+    th{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);}
+    .status-pill{
+      padding:3px 8px;border-radius:999px;font-size:11px;border:1px solid;
+    }
+    .status-deposit{border-color:#f59e0b;color:#92400e;background:#fef3c7;}
+    .status-bought{border-color:#16a34a;color:#166534;background:#dcfce7;}
+    .status-shipped{border-color:#2563eb;color:#1d4ed8;background:#dbeafe;}
+    .status-docs{border-color:#a855f7;color:#6b21a8;background:#f3e8ff;}
+    .status-tax{border-color:#0f766e;color:#115e59;background:#ccfbf1;}
+    .car-actions button{
+      border:none;background:transparent;cursor:pointer;
+      font-size:12px;color:var(--text-muted);padding:2px 4px;
+    }
+    .car-actions button:hover{color:var(--text);text-decoration:underline;}
+    .wishlist-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+      gap:12px;margin-top:10px;
+    }
+    .gift-card{
+      border-radius:14px;border:1px solid var(--border);
+      background:#fff;padding:10px 11px 11px;
+      display:flex;flex-direction:column;gap:6px;min-height:120px;
+    }
+    .gift-header{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+    .gift-title{font-size:14px;font-weight:600;}
+    .gift-visibility{
+      font-size:11px;padding:3px 7px;border-radius:999px;
+      border:1px solid var(--border);background:#f9fafb;white-space:nowrap;
+    }
+    .gift-visibility.wife{border-color:#f59e0b;background:#fffbeb;color:#92400e;}
+    .gift-visibility.friends{border-color:#0ea5e9;background:#ecfeff;color:#075985;}
+    .gift-notes{font-size:12px;color:var(--text-muted);}
+    .gift-link{font-size:12px;color:#1d4ed8;text-decoration:none;word-break:break-all;}
+    .gift-link:hover{text-decoration:underline;}
+    .gift-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;}
+    .gift-reserved{
+      font-size:11px;color:#166534;background:#dcfce7;
+      border-radius:999px;padding:2px 8px;
+    }
+    .gift-image{
+  width:100%;
+  border-radius:10px;
+  object-fit:cover;
+  max-height:150px;
+}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark">V</div>
+    <div class="brand-text">
+      <div class="brand-title">Личный кабинет</div>
+      <div class="brand-sub">эмоции · привычки · авто · подарки</div>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-btn active" data-section="diary"><span class="icon">📓</span>Дневник</button>
+    <button class="nav-btn" data-section="cars"><span class="icon">🚗</span>Учёт авто</button>
+    <button class="nav-btn" data-section="wishlist"><span class="icon">🎁</span>Вишлист</button>
+  </nav>
+  <div class="points-badge" id="pointsInfoTrigger">
+    <span>⭐ Баллы:</span><strong id="pointsCount">0</strong>
+  </div>
+</header>
+
+<main>
+  <!-- ДНЕВНИК -->
+  <section id="diary" class="section active">
+    <div class="section-header">
+      <div>
+        <div class="section-title"><span class="icon">📓</span>Мой дневник</div>
+        <div class="section-sub">Короткие записи, эмоции, привычки и баллы.</div>
+      </div>
+      <div class="pill">+5 баллов за запись, +1 за день по привычке</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Запись за день</div>
+            <div class="card-sub">Можно писать в любую дату, не только сегодня.</div>
+          </div>
+          <button class="btn-ghost btn-sm" type="button" id="newDiaryBtn">Новая запись</button>
+        </div>
+
+        <form id="diaryForm">
+          <div class="row">
+            <div>
+              <label for="diaryDate">Дата</label>
+              <input type="date" id="diaryDate" required />
+            </div>
+            <div>
+              <label for="diaryOverall">Общий фон дня</label>
+              <select id="diaryOverall">
+                <option value="">Выбери</option>
+                <option>Спокойно</option>
+                <option>Напряжённо</option>
+                <option>Хаотично</option>
+                <option>Уверенно</option>
+                <option>Выжат как лимон</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;">
+            <label>Какие эмоции поднимались?</label>
+            <div class="chips" id="emotionChips">
+  <div class="chip" data-emotion="Злость">Злость</div>
+  <div class="chip" data-emotion="Раздражение">Раздражение</div>
+  <div class="chip" data-emotion="Гнев">Гнев</div>
+  <div class="chip" data-emotion="Обида">Обида</div>
+  <div class="chip" data-emotion="Разочарование">Разочарование</div>
+  <div class="chip" data-emotion="Тревога">Тревога</div>
+  <div class="chip" data-emotion="Страх">Страх</div>
+  <div class="chip" data-emotion="Беспомощность">Беспомощность</div>
+  <div class="chip" data-emotion="Вина">Вина</div>
+  <div class="chip" data-emotion="Стыд">Стыд</div>
+  <div class="chip" data-emotion="Грусть">Грусть</div>
+  <div class="chip" data-emotion="Усталость">Усталость</div>
+  <div class="chip" data-emotion="Радость">Радость</div>
+  <div class="chip" data-emotion="Интерес">Интерес</div>
+  <div class="chip" data-emotion="Спокойствие">Спокойствие</div>
+</div>
+            <input type="text" id="diaryEmotionsExtra" placeholder="Добавь свои формулировки (через запятую)" />
+          </div>
+
+          <div style="margin-top:8px;">
+            <label for="diaryBody">Что происходило в теле?</label>
+            <textarea id="diaryBody" placeholder="Например: сжало челюсть, сдавило грудь, тяжесть в плечах..."></textarea>
+          </div>
+
+         <div style="margin-top:8px;">
+  <label for="diaryReaction">Как ты себя повёл в данной ситуации?</label>
+  <textarea id="diaryReaction" placeholder="1–2 ситуации и твоя реакция."></textarea>
+</div>
+          <div style="margin-top:8px;">
+            <label for="diaryNextTime">Как бы хотел поступить в следующий раз?</label>
+            <textarea id="diaryNextTime" placeholder="Чётко и по делу: что скажешь / сделаешь иначе."></textarea>
+          </div>
+
+          <div style="margin-top:8px;">
+            <label for="diaryGratitude">За что ты сегодня благодарен себе?</label>
+            <textarea id="diaryGratitude" placeholder="Даже если это что-то маленькое."></textarea>
+          </div>
+
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+            <span class="micro">Запись хранится только в этом браузере (localStorage).</span>
+            <button class="btn btn-sm" type="submit">💾 Сохранить запись</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Календарь и история</div>
+            <div class="card-sub">Видно, когда писал дневник и когда сработали привычки.</div>
+          </div>
+        </div>
+
+        <div class="calendar">
+          <div class="calendar-header">
+            <button type="button" id="calPrev">&lt;</button>
+            <div id="calTitle" class="micro"></div>
+            <button type="button" id="calNext">&gt;</button>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div id="daySummary" style="margin-top:16px;">
+  <div class="card-sub">Выбери дату в календаре, чтобы увидеть сводку дня.</div>
+</div>
+        </div>
+        <div class="micro">История записей</div>
+        <div class="history-list" id="diaryHistory"></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Привычки и контроль</div>
+            <div class="card-sub">Бег, витамины, «без снеков» и прочее.</div>
+          </div>
+        </div>
+
+       <form id="habitAddForm">
+  <div class="row">
+    <div>
+      <label for="habitName">Новая привычка</label>
+      <input type="text" id="habitName" placeholder="Например: Бег 30 минут" />
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:6px;">
+    <div>
+      <label for="habitType">Тип</label>
+      <select id="habitType">
+        <option value="boolean">Обычная (сделал / не сделал)</option>
+        <option value="counter">Несколько раз в день (витамины)</option>
+        <option value="run">Бег / тренировка с параметрами</option>
+      </select>
+    </div>
+    <div>
+      <label for="habitTarget">Цель в день (для «несколько раз»)</label>
+      <input type="number" id="habitTarget" min="1" placeholder="3" />
+    </div>
+    <div>
+      <label for="habitEmoji">Эмодзи (по желанию)</label>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <input type="text" id="habitEmoji" placeholder="🏃, 💊..." />
+        <button type="button" class="btn-ghost btn-sm" id="habitEmojiPickerBtn">😊</button>
+      </div>
+      <div id="habitEmojiPicker" class="chips" style="margin-top:4px;display:none;">
+        <div class="chip" data-emoji="🏃">🏃</div>
+        <div class="chip" data-emoji="💊">💊</div>
+        <div class="chip" data-emoji="🍺">🍺</div>
+        <div class="chip" data-emoji="🚭">🚭</div>
+        <div class="chip" data-emoji="🧘">🧘</div>
+        <div class="chip" data-emoji="📚">📚</div>
+        <div class="chip" data-emoji="💼">💼</div>
+        <div class="chip" data-emoji="🛏">🛏</div>
+        <div class="chip" data-emoji="💧">💧</div>
+        <div class="chip" data-emoji="🍎">🍎</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПЕРИОДИЧНОСТЬ ПРИВЫЧКИ -->
+  <div class="row" style="margin-top:6px;">
+    <div>
+      <label for="habitScheduleType">Периодичность</label>
+      <select id="habitScheduleType">
+        <option value="daily">Каждый день</option>
+        <option value="weekdays">По будням</option>
+        <option value="weekends">По выходным</option>
+        <option value="custom">Выбрать дни недели</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="habitDaysWrapper" style="margin-top:4px; display:none;">
+    <span class="micro">Выбери дни недели, когда эта привычка должна выполняться:</span>
+    <div class="chips" style="margin-top:4px;">
+      <label class="chip">
+        <input type="checkbox" name="habitDays" value="1" style="margin-right:4px;" /> Пн
+      </label>
+      <label class="chip">
+        <input type="checkbox" name="habitDays" value="2" style="margin-right:4px;" /> Вт
+      </label>
+      <label class="chip">
+        <input type="checkbox" name="habitDays" value="3" style="margin-right:4px;" /> Ср
+      </label>
+      <label class="chip">
+        <input type="checkbox" name="habitDays" value="4" style="margin-right:4px;" /> Чт
+      </label>
+      <label class="chip">
+        <input type="checkbox" name="habitDays" value="5" style="margin-right:4px;" /> Пт
+      </label>
+      <label class="chip">
+        <input type="checkbox" name="habitDays" value="6" style="margin-right:4px;" /> Сб
+      </label>
+      <label class="chip">
+        <input type="checkbox" name="habitDays" value="7" style="margin-right:4px;" /> Вс
+      </label>
+    </div>
+  </div>
+
+  <!-- ДАТА, ЗА КОТОРУЮ ОТМЕЧАЕШЬ ПРИВЫЧКУ -->
+  <div style="margin-top:8px;">
+    <label for="habitMarkDate">Отмечаю привычки за дату</label>
+    <input type="date" id="habitMarkDate" />
+    <div class="micro">По умолчанию — сегодня. Можно проставить вчерашний день, если забыл отметиться.</div>
+  </div>
+
+  <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
+    <span class="micro">Тип и периодичность потом лучше не менять, чтобы статистика не ломалась.</span>
+    <button class="btn-secondary btn-sm" type="submit">+ Добавить</button>
+  </div>
+</form>
+
+<div class="habit-list" id="habitList"></div>
+
+
+        <div class="habit-list" id="habitList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Награды</div>
+            <div class="card-sub">Баллы превращаются в приятные вещи.</div>
+          </div>
+        </div>
+
+        <form id="rewardForm">
+          <div class="row">
+            <div>
+              <label for="rewardTitle">Награда</label>
+              <input type="text" id="rewardTitle" placeholder="Например: Парфюм" />
+            </div>
+            <div>
+              <label for="rewardCost">Стоимость (баллы)</label>
+              <input type="number" id="rewardCost" min="1" placeholder="100" />
+            </div>
+          </div>
+          <div style="margin-top:6px;">
+            <label for="rewardDescription">Комментарий</label>
+            <input type="text" id="rewardDescription" placeholder="За что / какие условия..." />
+          </div>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
+            <span class="micro">Баллы списываются при получении награды.</span>
+            <button class="btn-secondary btn-sm" type="submit">+ Добавить награду</button>
+          </div>
+        </form>
+
+        <div class="micro" style="margin-top:8px;">Список наград</div>
+        <div class="reward-list" id="rewardList"></div>
+
+        <div class="micro" style="margin-top:8px;">История наград</div>
+        <div class="reward-history" id="rewardHistory"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- УЧЁТ АВТО -->
+  <section id="cars" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title"><span class="icon">🚗</span>Учёт автомобилей</div>
+        <div class="section-sub">Как в Excel, но удобнее: статусы, фильтры, редактирование.</div>
+      </div>
+      <div class="pill">Хранится локально</div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="carFormTitle">Добавить автомобиль</div>
+          <div class="card-sub" id="carFormSubtitle">Заполни важное, остальное можно дописать позже.</div>
+        </div>
+        <button class="btn-ghost btn-sm" type="button" id="resetCarFormBtn">Очистить форму</button>
+      </div>
+
+      <form id="carForm">
+        <div class="row">
+          <div>
+            <label for="carDate">Дата</label>
+            <input type="date" id="carDate" required />
+          </div>
+          <div>
+            <label for="carModel">Модель</label>
+            <input list="modelList" id="carModel" required placeholder="BMW 530i, Kia K5..." />
+            <datalist id="modelList"></datalist>
+          </div>
+          <div>
+            <label for="carYear">Год</label>
+            <input type="number" id="carYear" placeholder="2022" />
+          </div>
+          <div>
+            <label for="carMileage">Пробег</label>
+            <input type="text" id="carMileage" placeholder="46 134 км" />
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:6px;">
+          <div><label for="carCustomer">Заказчик</label><input type="text" id="carCustomer" /></div>
+          <div><label for="carPlate">Гос номер</label><input type="text" id="carPlate" /></div>
+          <div><label for="carDealer">Дилер</label><input type="text" id="carDealer" /></div>
+          <div><label for="carViewedBy">Кто смотрел</label><input type="text" id="carViewedBy" /></div>
+        </div>
+
+        <div class="row" style="margin-top:6px;">
+          <div><label for="carDeposit">Залог</label><input type="text" id="carDeposit" /></div>
+          <div><label for="carPrice">Цена</label><input type="text" id="carPrice" /></div>
+          <div><label for="carFreight">Фрахт</label><input type="text" id="carFreight" /></div>
+          <div>
+            <label for="carStatus">Статус</label>
+            <select id="carStatus" required>
+              <option value="">Не выбрано</option>
+              <option value="deposit">1. Внесли залог</option>
+              <option value="bought">2. Выкуплен</option>
+              <option value="shipped">3. Отправлен</option>
+              <option value="docs">4. Документы бухгалтеру</option>
+              <option value="tax">5. Возврат получен</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:6px;">
+          <div><label for="carDeclaration">Декларация</label><input type="text" id="carDeclaration" /></div>
+          <div><label for="carMalso">Мальсо</label><input type="text" id="carMalso" /></div>
+          <div><label for="carTaxon">Таксон</label><input type="text" id="carTaxon" /></div>
+          <div><label for="carFuel">Заправка</label><input type="text" id="carFuel" /></div>
+        </div>
+
+        <div class="row" style="margin-top:6px;">
+          <div><label for="carTax">Налог</label><input type="text" id="carTax" /></div>
+          <div><label for="carTO">ТО</label><input type="text" id="carTO" /></div>
+          <div style="display:flex;align-items:flex-end;justify-content:flex-end;">
+            <button class="btn btn-sm" type="submit" id="carSubmitBtn">💾 Сохранить авто</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+    <div class="card-header">
+  <div>
+    <div class="card-title">Таблица по авто</div>
+    <div class="card-sub">Фильтруй по статусу, ищи по тексту, редактируй и удаляй записи.</div>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+    <input
+      type="text"
+      id="carSearch"
+      placeholder="Поиск по таблице..."
+      style="padding:6px 9px;border-radius:999px;border:1px solid var(--border);font-size:12px;max-width:200px;"
+    />
+    <select id="statusFilter" class="btn-ghost btn-sm">
+      <option value="">Все статусы</option>
+      <option value="deposit">1. Внесли залог</option>
+      <option value="bought">2. Выкуплен</option>
+      <option value="shipped">3. Отправлен</option>
+      <option value="docs">4. Документы бухгалтеру</option>
+      <option value="tax">5. Возврат получен</option>
+    </select>
+    <button class="btn-ghost btn-sm" type="button" id="clearFilterBtn">Сбросить</button>
+  </div>
+</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Дата</th><th>Модель</th><th>Год</th><th>Пробег</th>
+              <th>Заказчик</th><th>Гос номер</th><th>Дилер</th><th>Кто смотрел</th>
+              <th>Залог</th><th>Цена</th><th>Фрахт</th><th>Статус</th>
+              <th>Декл.</th><th>Мальсо</th><th>Таксон</th><th>Заправка</th><th>Налог</th><th>ТО</th><th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="carTableBody"></tbody>
+        </table>
+        <div id="carEmptyState" class="empty" style="padding:8px 10px;">
+          Пока ничего нет. Добавь первую машину выше.
+        </div>
+      </div>
+      <div class="micro" style="margin-top:8px;">Все данные по авто сохраняются в localStorage этого браузера.</div>
+    </div>
+  </section>
+
+  <!-- ВИШЛИСТ -->
+  <section id="wishlist" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title"><span class="icon">🎁</span>Вишлист подарков</div>
+        <div class="section-sub">Идеи для подарков: для себя, жены и друзей.</div>
+      </div>
+      <div class="pill">Пока без общих ссылок и Firebase</div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Добавить подарок</div>
+          <div class="card-sub">Название, ссылка, комментарий и кому видно.</div>
+        </div>
+        <button class="btn-ghost btn-sm" type="button" id="resetGiftFormBtn">Очистить форму</button>
+      </div>
+
+      <form id="giftForm">
+        <div class="row">
+          <div>
+            <label for="giftTitle">Название подарка</label>
+            <input type="text" id="giftTitle" required placeholder="Apple Watch, парфюм, набор инструментов..." />
+          </div>
+          <div>
+            <label for="giftVisibility">Кому видно</label>
+            <select id="giftVisibility">
+              <option value="self">Только мне</option>
+              <option value="wife">Мне и жене</option>
+              <option value="friends">Друзья (в будущем — по ссылке)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:6px;">
+          <label for="giftLink">Ссылка, где купить</label>
+          <input type="url" id="giftLink" placeholder="https://..." />
+        </div>
+
+      <div style="margin-top:6px;">
+  <label for="giftImageFile">Фото подарка (по желанию)</label>
+  <input type="file" id="giftImageFile" accept="image/*" />
+  <div class="micro">Фото сохранится локально в этом браузере.</div>
+</div>
+
+        <div style="margin-top:6px;">
+          <label for="giftNotes">Пожелания к подарку</label>
+          <textarea id="giftNotes" placeholder="Размер, цвет, нюансы, почему именно это..."></textarea>
+        </div>
+
+        <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
+          <span class="micro">Резервации будут анонимными уже на следующем этапе (через БД).</span>
+          <button class="btn btn-sm" type="submit">💾 Сохранить подарок</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Мой список подарков</div>
+          <div class="card-sub">Для тебя видны все, видимость для других хранится в поле.</div>
+        </div>
+        <span class="micro">Всего: <span id="giftCount">0</span></span>
+      </div>
+      <div id="giftList" class="wishlist-grid"></div>
+      <div id="giftEmptyState" class="empty">Пока пусто. Добавь хотя бы пару идей.</div>
+    </div>
+  </section>
+</main>
+
+<!-- ЧАСТЬ 2: сюда пойдёт JS-код -->
+<script>
+// === РЕЖИМ РАБОТЫ ПРИЛОЖЕНИЯ (owner / wife / friends) ===
+const params = new URLSearchParams(window.location.search);
+const shareToken = params.get("share");
+const ownerKey = params.get("ownerKey");
+
+let APP_MODE = "owner";        // по умолчанию — режим Васи
+let CURRENT_OWNER_ID = "vasya"; // владелец списка подарков (под будущий Firebase)
+
+// Пока имитируем режимы через query-параметры.
+// Примеры URL для теста:
+//   ?share=wife-demo      → режим жены
+//   ?share=friends-demo   → режим друзей
+//   ?ownerKey=secret123   → режим Васи
+if (shareToken) {
+  if (shareToken === "wife-demo") {
+    APP_MODE = "wife";
+  } else if (shareToken === "friends-demo") {
+    APP_MODE = "friends";
+  } else {
+    APP_MODE = "unknown"; // непонятный токен
+  }
+} else if (ownerKey) {
+  if (ownerKey === "secret123") {
+    APP_MODE = "owner";
+  } else {
+    APP_MODE = "unknown";
+  }
+}  
+// === БАЗА: localStorage и помощники ===
+const LS_KEYS = {
+  diary: "vasya_diary_entries_v1",
+  habits: "vasya_habits_v1",
+  rewards: "vasya_rewards_v1",
+  rewardHistory: "vasya_reward_history_v1",
+  points: "vasya_points_v1",
+  cars: "vasya_cars_v1",
+  gifts: "vasya_gifts_v1",
+};
+
+function load(key, def) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return def;
+    return JSON.parse(raw);
+  } catch (e) {
+    console.error("load error", key, e);
+    return def;
+  }
+}
+function save(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) {
+    console.error("save error", key, e);
+  }
+}
+function todayISO() {
+  const d = new Date();
+  return d.toISOString().slice(0, 10);
+}
+function dateKey(y, m, d) {
+  const mm = String(m + 1).padStart(2, "0");
+  const dd = String(d).padStart(2, "0");
+  return `${y}-${mm}-${dd}`;
+}
+
+// === ДАННЫЕ ===
+let diaryEntries = load(LS_KEYS.diary, []);   // [{id,date,...}]
+let habits = load(LS_KEYS.habits, []);        // [{id,name,type,target,emoji,progress:{date:count}}]
+let rewards = load(LS_KEYS.rewards, []);      // [{id,title,cost,description}]
+let rewardHistory = load(LS_KEYS.rewardHistory, []); // [{id,title,cost,date}]
+let points = load(LS_KEYS.points, 0);
+let cars = load(LS_KEYS.cars, []);            // [{...}]
+let gifts = load(LS_KEYS.gifts, []);          // [{...}]
+
+let diaryEditingId = null;
+let calYear, calMonth;
+let habitIdCounter = habits.length ? Math.max(...habits.map(h => h.id || 0)) + 1 : 1;
+let rewardIdCounter = rewards.length ? Math.max(...rewards.map(r => r.id || 0)) + 1 : 1;
+let carIdCounter = cars.length ? Math.max(...cars.map(c => c.id || 0)) + 1 : 1;
+let giftIdCounter = gifts.length ? Math.max(...gifts.map(g => g.id || 0)) + 1 : 1;
+let carEditingId = null;
+let carSearchQuery = "";
+let rewardEditingId = null;
+
+
+// === ПОИНТЫ ===
+const pointsCountEl = document.getElementById("pointsCount");
+function setPoints(val) {
+  points = Math.max(0, val);
+  pointsCountEl.textContent = points;
+  save(LS_KEYS.points, points);
+}
+function addPoints(delta) {
+  setPoints(points + delta);
+}
+
+// === НАВИГАЦИЯ ===
+const navBtns = document.querySelectorAll(".nav-btn");
+const sections = {
+  diary: document.getElementById("diary"),
+  cars: document.getElementById("cars"),
+  wishlist: document.getElementById("wishlist"),
+};
+
+navBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    // в публичных режимах (жена/друзья/unknown) навигацию не даём трогать
+    if (APP_MODE === "wife" || APP_MODE === "friends" || APP_MODE === "unknown") {
+      return;
+    }
+
+    const id = btn.dataset.section;
+    navBtns.forEach(b => b.classList.toggle("active", b === btn));
+    Object.entries(sections).forEach(([key, el]) => {
+      el.classList.toggle("active", key === id);
+    });
+  });
+});
+
+function applyModeVisibility() {
+  const diarySec = document.getElementById("diary");
+  const carsSec = document.getElementById("cars");
+  const wishlistSec = document.getElementById("wishlist");
+
+  if (!diarySec || !carsSec || !wishlistSec) return;
+
+  if (APP_MODE === "owner") {
+    // у Васи всё видно
+    diarySec.style.display = "";
+    carsSec.style.display = "";
+    wishlistSec.style.display = "";
+    return;
+  }
+
+  if (APP_MODE === "wife" || APP_MODE === "friends") {
+    // только вишлист
+    diarySec.style.display = "none";
+    carsSec.style.display = "none";
+    wishlistSec.style.display = "";
+
+    // в шапке оставляем только кнопку «Вишлист»
+    navBtns.forEach(btn => {
+      const id = btn.dataset.section;
+      if (id === "wishlist") {
+        btn.style.display = "";
+        btn.classList.add("active");
+      } else {
+        btn.style.display = "none";
+        btn.classList.remove("active");
+      }
+    });
+
+    Object.entries(sections).forEach(([key, el]) => {
+      el.classList.toggle("active", key === "wishlist");
+    });
+
+    return;
+  }
+
+  // неизвестный режим — всё скрыто
+  diarySec.style.display = "none";
+  carsSec.style.display = "none";
+  wishlistSec.style.display = "none";
+}
+
+// === ДНЕВНИК ===
+const diaryForm = document.getElementById("diaryForm");
+const diaryDate = document.getElementById("diaryDate");
+const diaryOverall = document.getElementById("diaryOverall");
+const diaryBody = document.getElementById("diaryBody");
+const diaryReaction = document.getElementById("diaryReaction");
+const diaryNextTime = document.getElementById("diaryNextTime");
+const diaryGratitude = document.getElementById("diaryGratitude");
+const diaryEmotionsExtra = document.getElementById("diaryEmotionsExtra");
+const emotionChips = document.getElementById("emotionChips");
+const diaryHistory = document.getElementById("diaryHistory");
+const newDiaryBtn = document.getElementById("newDiaryBtn");
+
+// эмоции-чипсы
+emotionChips.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  chip.classList.toggle("active");
+});
+
+function getSelectedEmotions() {
+  const arr = [];
+  emotionChips.querySelectorAll(".chip.active").forEach(ch => {
+    arr.push(ch.dataset.emotion);
+  });
+  const extra = diaryEmotionsExtra.value.trim();
+  if (extra) {
+    extra.split(",").forEach(p => {
+      const t = p.trim();
+      if (t) arr.push(t);
+    });
+  }
+  return arr;
+}
+
+function clearDiaryForm(setToday = true) {
+  diaryEditingId = null;
+  if (setToday) diaryDate.value = todayISO();
+  diaryOverall.value = "";
+  diaryBody.value = "";
+  diaryReaction.value = "";
+  diaryNextTime.value = "";
+  diaryGratitude.value = "";
+  diaryEmotionsExtra.value = "";
+  emotionChips.querySelectorAll(".chip").forEach(ch => ch.classList.remove("active"));
+}
+
+newDiaryBtn.addEventListener("click", () => clearDiaryForm(true));
+
+diaryForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const date = diaryDate.value || todayISO();
+  const entry = {
+    id: diaryEditingId || Date.now(),
+    date,
+    overall: diaryOverall.value || "",
+    emotions: getSelectedEmotions(),
+    body: diaryBody.value || "",
+    reaction: diaryReaction.value || "",
+    nextTime: diaryNextTime.value || "",
+    gratitude: diaryGratitude.value || "",
+  };
+
+  const idx = diaryEntries.findIndex(d => d.id === diaryEditingId);
+  if (idx >= 0) {
+    diaryEntries[idx] = entry; // правка
+  } else {
+    diaryEntries.push(entry);
+    addPoints(5); // новая запись
+  }
+  save(LS_KEYS.diary, diaryEntries);
+  diaryEditingId = null;
+  renderDiaryHistory();
+  renderCalendar();
+});
+
+function renderDiaryHistory() {
+  diaryHistory.innerHTML = "";
+  if (!diaryEntries.length) {
+    diaryHistory.innerHTML = `<div class="empty">Ещё нет записей.</div>`;
+    return;
+  }
+  const sorted = [...diaryEntries].sort((a, b) => b.date.localeCompare(a.date));
+  sorted.forEach(entry => {
+    const item = document.createElement("div");
+    item.className = "history-item";
+    item.dataset.id = entry.id;
+    const emoText = entry.emotions && entry.emotions.length ? entry.emotions.join(", ") : "—";
+    item.innerHTML = `
+      <div>
+        <span>${entry.date} · ${entry.overall || "без оценки"}</span>
+        <span class="micro">${emoText}</span>
+      </div>
+      <button type="button" class="btn-ghost btn-sm" data-action="delete">Удалить</button>
+    `;
+    if (entry.id === diaryEditingId) item.classList.add("active");
+    diaryHistory.appendChild(item);
+  });
+}
+
+diaryHistory.addEventListener("click", (e) => {
+  const deleteBtn = e.target.closest("button[data-action='delete']");
+  const item = e.target.closest(".history-item");
+  if (!item) return;
+  const id = Number(item.dataset.id);
+
+  // Удаление записи
+  if (deleteBtn) {
+    if (!confirm("Удалить эту запись?")) return;
+    diaryEntries = diaryEntries.filter(d => d.id !== id);
+    save(LS_KEYS.diary, diaryEntries);
+    if (diaryEditingId === id) {
+      clearDiaryForm(true);
+      diaryEditingId = null;
+    }
+    renderDiaryHistory();
+    renderCalendar();
+    return;
+  }
+
+  // Обычное поведение — загрузка записи в форму
+  const entry = diaryEntries.find(d => d.id === id);
+  if (!entry) return;
+  diaryEditingId = id;
+  diaryDate.value = entry.date;
+  diaryOverall.value = entry.overall || "";
+  diaryBody.value = entry.body || "";
+  diaryReaction.value = entry.reaction || "";
+  diaryNextTime.value = entry.nextTime || "";
+  diaryGratitude.value = entry.gratitude || "";
+  diaryEmotionsExtra.value = "";
+
+  emotionChips.querySelectorAll(".chip").forEach(ch => ch.classList.remove("active"));
+  (entry.emotions || []).forEach(em => {
+    const chip = Array.from(emotionChips.children).find(c => c.dataset.emotion === em);
+    if (chip) chip.classList.add("active");
+    else {
+      diaryEmotionsExtra.value += (diaryEmotionsExtra.value ? ", " : "") + em;
+    }
+  });
+  renderDiaryHistory();
+});
+
+
+// === КАЛЕНДАРЬ ===
+const calTitle = document.getElementById("calTitle");
+const calendarGrid = document.getElementById("calendarGrid");
+const calPrev = document.getElementById("calPrev");
+const calNext = document.getElementById("calNext");
+const daySummaryEl = document.getElementById("daySummary");
+
+function initCalendar() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  renderCalendar();
+  // по умолчанию — сводка за сегодня, если блок есть
+  if (typeof todayISO === "function") {
+    renderDaySummary(todayISO());
+  }
+}
+
+function renderCalendar() {
+  const year = calYear;
+  const month = calMonth;
+  const first = new Date(year, month, 1);
+  const last = new Date(year, month + 1, 0);
+  const startDay = first.getDay() === 0 ? 7 : first.getDay(); // понедельник = 1
+  const daysInMonth = last.getDate();
+  calTitle.textContent = first.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+
+  const diaryDates = new Set(diaryEntries.map(e => e.date));
+
+  // карта: дата -> массив эмодзи привычек
+  const habitEmojisMap = {};
+  habits.forEach(h => {
+    if (!h.progress) return;
+    Object.entries(h.progress).forEach(([d, val]) => {
+      if (!val) return;
+      const emoji = h.emoji || "✅";
+      if (!habitEmojisMap[d]) habitEmojisMap[d] = [];
+      if (!habitEmojisMap[d].includes(emoji)) {
+        habitEmojisMap[d].push(emoji);
+      }
+    });
+  });
+
+  const names = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+  calendarGrid.innerHTML = "";
+  names.forEach(n => {
+    const el = document.createElement("div");
+    el.className = "calendar-day-name";
+    el.textContent = n;
+    calendarGrid.appendChild(el);
+  });
+
+  const totalCells = (startDay - 1) + daysInMonth;
+  const rows = Math.ceil(totalCells / 7);
+  const today = typeof todayISO === "function" ? todayISO() : new Date().toISOString().slice(0,10);
+
+  let currentDay = 1;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 1; c <= 7; c++) {
+      const cell = document.createElement("div");
+      cell.className = "calendar-cell";
+      const index = r * 7 + c;
+
+      if (index < startDay || currentDay > daysInMonth) {
+        cell.classList.add("disabled");
+      } else {
+        const d = currentDay;
+        const dk = typeof dateKey === "function"
+          ? dateKey(year, month, d)
+          : new Date(year, month, d).toISOString().slice(0,10);
+
+        const hasDiary = diaryDates.has(dk);
+
+        const num = document.createElement("div");
+        num.className = "date-num";
+        num.textContent = d;
+        cell.appendChild(num);
+
+        // собираем эмодзи
+        const emojis = [];
+        if (hasDiary) emojis.push("📓"); // эмодзи дневника
+        if (habitEmojisMap[dk]) {
+          habitEmojisMap[dk].forEach(e => emojis.push(e));
+        }
+        if (emojis.length) {
+          const em = document.createElement("div");
+          em.className = "calendar-emojis";
+          emojis.forEach(e => {
+            const span = document.createElement("span");
+            span.textContent = e;
+            em.appendChild(span);
+          });
+          cell.appendChild(em);
+        }
+
+        // подсветка "сегодня"
+        if (dk === today) cell.classList.add("today");
+
+        // считаем выполненность привычек для цвета — только тех, что запланированы на этот день
+        let totalHabits = 0;
+        let doneHabits = 0;
+        habits.forEach(h => {
+          if (typeof isHabitPlannedOnDate === "function" && !isHabitPlannedOnDate(h, dk)) return;
+          totalHabits++;
+          const val = h.progress?.[dk] || 0;
+          if (h.type === "counter") {
+            if (val >= (h.target || 1)) doneHabits++;
+          } else {
+            if (val) doneHabits++;
+          }
+        });
+
+        // логика цвета:
+        // зелёный — есть дневник и все запланированные привычки выполнены
+        // жёлтый — частично (есть дневник или выполнены не все / часть привычек)
+        // синий — нет дневника и нет выполненных привычек
+        if (!totalHabits && !hasDiary) {
+          cell.classList.add("day-empty");
+        } else if (hasDiary && totalHabits && doneHabits === totalHabits) {
+          cell.classList.add("day-full");
+        } else if (hasDiary || doneHabits > 0) {
+          cell.classList.add("day-partial");
+        } else {
+          cell.classList.add("day-empty");
+        }
+
+        // дата для клика
+        cell.dataset.date = dk;
+
+        currentDay++;
+      }
+
+      calendarGrid.appendChild(cell);
+    }
+  }
+}
+
+// сводка по дню
+function renderDaySummary(dateStr) {
+  if (!daySummaryEl) return;
+
+  const entries = diaryEntries.filter(e => e.date === dateStr);
+  const habitsForDay = habits.map(h => {
+    const val = h.progress?.[dateStr] || 0;
+    let statusText = "";
+    if (h.type === "counter") {
+      statusText = `${val}/${h.target || 1}`;
+    } else {
+      statusText = val ? "выполнено" : "не выполнено";
+    }
+    return {
+      name: h.name,
+      emoji: h.emoji || "🔹",
+      type: h.type,
+      value: val,
+      status: statusText,
+    };
+  });
+
+  let html = `<div class="card-sub">Сводка за ${dateStr}</div>`;
+
+  // дневник
+  if (!entries.length) {
+    html += `<div class="micro" style="margin-top:4px;">Записей в дневнике за этот день нет.</div>`;
+  } else {
+    html += `<div style="margin-top:6px;"><strong>Записи дневника:</strong></div>`;
+    entries.forEach(e => {
+      const emo = (e.emotions || []).join(", ") || "—";
+      html += `
+        <div class="micro" style="margin-top:4px;">
+          <div>Общее состояние: ${e.overall || "—"}</div>
+          <div>Эмоции: ${emo}</div>
+          ${e.gratitude ? `<div>Благодарность: ${e.gratitude}</div>` : ""}
+        </div>
+      `;
+    });
+  }
+
+  // привычки
+  if (habitsForDay.length) {
+    html += `<div style="margin-top:8px;"><strong>Привычки:</strong></div>`;
+    habitsForDay.forEach(h => {
+      html += `
+        <div class="micro" style="margin-top:2px;">
+          ${h.emoji} ${h.name}: ${h.status}
+        </div>
+      `;
+    });
+  }
+
+  daySummaryEl.innerHTML = html;
+}
+
+// клик по календарю — показываем сводку дня
+calendarGrid.addEventListener("click", (e) => {
+  const cell = e.target.closest(".calendar-cell");
+  if (!cell || cell.classList.contains("disabled")) return;
+  const dateStr = cell.dataset.date;
+  if (!dateStr) return;
+  renderDaySummary(dateStr);
+});
+
+// переключение месяцев
+calPrev.addEventListener("click", () => {
+  calMonth--;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+});
+
+calNext.addEventListener("click", () => {
+  calMonth++;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+});
+
+
+// === ПРИВЫЧКИ ===
+const habitAddForm = document.getElementById("habitAddForm");
+const habitName = document.getElementById("habitName");
+const habitType = document.getElementById("habitType");
+const habitTarget = document.getElementById("habitTarget");
+const habitEmoji = document.getElementById("habitEmoji");
+const habitScheduleType = document.getElementById("habitScheduleType");
+const habitDaysWrapper = document.getElementById("habitDaysWrapper");
+const habitDayCheckboxes = document.querySelectorAll("input[name='habitDays']");
+const habitMarkDate = document.getElementById("habitMarkDate");
+const habitList = document.getElementById("habitList");
+const habitEmojiPickerBtn = document.getElementById("habitEmojiPickerBtn");
+const habitEmojiPicker = document.getElementById("habitEmojiPicker");
+
+// эмодзи-пикер для привычек
+habitEmojiPickerBtn.addEventListener("click", () => {
+  const visible = habitEmojiPicker.style.display !== "none";
+  habitEmojiPicker.style.display = visible ? "none" : "flex";
+});
+habitEmojiPicker.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  const em = chip.dataset.emoji || chip.textContent.trim();
+  habitEmoji.value = em;
+  habitEmojiPicker.style.display = "none";
+});
+
+// показывать / скрывать выбор дней, если выбрано "Выбрать дни"
+habitScheduleType.addEventListener("change", () => {
+  const type = habitScheduleType.value;
+  habitDaysWrapper.style.display = type === "custom" ? "block" : "none";
+});
+
+// дата, за которую отмечаем привычку
+function getHabitMarkDate() {
+  const v = habitMarkDate.value;
+  return v || (typeof todayISO === "function" ? todayISO() : new Date().toISOString().slice(0,10));
+}
+// по умолчанию — сегодня
+if (habitMarkDate) {
+  habitMarkDate.value = getHabitMarkDate();
+  habitMarkDate.addEventListener("change", () => {
+    renderHabits();
+    renderCalendar();
+  });
+}
+
+// вспомогательная: запланирована ли привычка на конкретную дату
+// scheduleType: "daily" | "weekdays" | "weekends" | "custom"
+// scheduleDays: [1..7], где 1=Пн,...7=Вс
+function isHabitPlannedOnDate(habit, dateStr) {
+  const type = habit.scheduleType || "daily"; // для старых привычек по умолчанию — каждый день
+  if (type === "daily") return true;
+
+  const d = new Date(dateStr);
+  if (isNaN(d)) return true;
+  let day = d.getDay(); // 0=Sun,1=Mon,...6=Sat
+  day = day === 0 ? 7 : day; // 1-7 (Пн=1,...Вс=7)
+
+  if (type === "weekdays") {
+    return day >= 1 && day <= 5;
+  }
+  if (type === "weekends") {
+    return day === 6 || day === 7;
+  }
+  if (type === "custom") {
+    if (!Array.isArray(habit.scheduleDays) || !habit.scheduleDays.length) return true;
+    return habit.scheduleDays.includes(day);
+  }
+  return true;
+}
+
+// создание привычки
+habitAddForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = habitName.value.trim();
+  if (!name) return;
+  const type = habitType.value || "boolean";
+  const target = Number(habitTarget.value) || 1;
+  const emoji = habitEmoji.value.trim();
+  const scheduleType = habitScheduleType.value || "daily";
+
+  const scheduleDays = [];
+  if (scheduleType === "custom") {
+    habitDayCheckboxes.forEach(ch => {
+      if (ch.checked) scheduleDays.push(Number(ch.value));
+    });
+  }
+
+  const habit = {
+    id: habitIdCounter++,
+    name,
+    type,
+    target,
+    emoji,
+    scheduleType,  // "daily" | "weekdays" | "weekends" | "custom"
+    scheduleDays,  // [1-7] если custom
+    progress: {},  // { "2025-11-26": 1/число }
+  };
+  habits.push(habit);
+  save(LS_KEYS.habits, habits);
+
+  // очистка формы
+  habitName.value = "";
+  habitTarget.value = "";
+  habitEmoji.value = "";
+  habitEmojiPicker.style.display = "none";
+  habitScheduleType.value = "daily";
+  habitDaysWrapper.style.display = "none";
+  habitDayCheckboxes.forEach(ch => (ch.checked = false));
+
+  renderHabits();
+  renderCalendar();
+});
+
+// отрисовка привычек
+function renderHabits() {
+  habitList.innerHTML = "";
+  if (!habits.length) {
+    habitList.innerHTML = `<div class="empty">Привычек пока нет.</div>`;
+    return;
+  }
+
+  const selectedDate = getHabitMarkDate();
+
+  habits.forEach(h => {
+    const item = document.createElement("div");
+    item.className = "habit-item";
+    const countSelected = h.progress?.[selectedDate] || 0;
+
+    const left = document.createElement("div");
+    const typeText =
+      h.type === "boolean"
+        ? "Тип: сделал / не сделал"
+        : h.type === "counter"
+        ? `Тип: ${h.target} раз в день`
+        : "Тип: бег / тренировка";
+
+    let scheduleText = "";
+    const st = h.scheduleType || "daily";
+    if (st === "daily") scheduleText = "Каждый день";
+    else if (st === "weekdays") scheduleText = "По будням";
+    else if (st === "weekends") scheduleText = "По выходным";
+    else if (st === "custom") scheduleText = "По выбранным дням";
+
+    left.innerHTML = `
+      <div class="habit-title">${h.emoji || "🔹"} ${h.name}</div>
+      <div class="habit-meta">
+        ${typeText} · ${scheduleText}
+      </div>
+    `;
+
+    const right = document.createElement("div");
+    right.className = "habit-controls";
+
+    // булевая / беговая привычка
+    if (h.type === "boolean" || h.type === "run") {
+      const done = !!countSelected;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-secondary btn-sm";
+      btn.textContent = done ? "✅ Отмечено" : "Отметить";
+      btn.addEventListener("click", () => {
+        const dateKeyStr = getHabitMarkDate();
+        if (!h.progress) h.progress = {};
+        const had = !!h.progress[dateKeyStr];
+        h.progress[dateKeyStr] = had ? 0 : 1;
+        if (!had) addPoints(1);
+        save(LS_KEYS.habits, habits);
+        renderHabits();
+        renderCalendar();
+      });
+      right.appendChild(btn);
+    }
+    // счётчик (несколько раз в день)
+    else if (h.type === "counter") {
+      const wrap = document.createElement("div");
+      wrap.className = "counter-controls";
+
+      const dec = document.createElement("button");
+      dec.type = "button";
+      dec.className = "counter-btn";
+      dec.textContent = "-";
+
+      const val = document.createElement("span");
+      val.textContent = `${countSelected}/${h.target}`;
+
+      const inc = document.createElement("button");
+      inc.type = "button";
+      inc.className = "counter-btn";
+      inc.textContent = "+";
+
+      inc.addEventListener("click", () => {
+        const dateKeyStr = getHabitMarkDate();
+        if (!h.progress) h.progress = {};
+        let cur = h.progress[dateKeyStr] || 0;
+        const beforeReached = cur >= h.target;
+        cur = Math.min(h.target, cur + 1);
+        h.progress[dateKeyStr] = cur;
+        const afterReached = cur >= h.target;
+        if (!beforeReached && afterReached) addPoints(1);
+        save(LS_KEYS.habits, habits);
+        renderHabits();
+        renderCalendar();
+      });
+
+      dec.addEventListener("click", () => {
+        const dateKeyStr = getHabitMarkDate();
+        if (!h.progress) h.progress = {};
+        let cur = h.progress[dateKeyStr] || 0;
+        h.progress[dateKeyStr] = Math.max(0, cur - 1);
+        save(LS_KEYS.habits, habits);
+        renderHabits();
+        renderCalendar();
+      });
+
+      wrap.appendChild(dec);
+      wrap.appendChild(val);
+      wrap.appendChild(inc);
+      right.appendChild(wrap);
+    }
+
+    // удалить привычку
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn-ghost btn-sm";
+    delBtn.textContent = "Удалить";
+    delBtn.addEventListener("click", () => {
+      if (!confirm("Удалить привычку?")) return;
+      habits = habits.filter(x => x.id !== h.id);
+      save(LS_KEYS.habits, habits);
+      renderHabits();
+      renderCalendar();
+    });
+    right.appendChild(delBtn);
+
+    item.appendChild(left);
+    item.appendChild(right);
+    habitList.appendChild(item);
+  });
+}
+
+
+/// === НАГРАДЫ ===
+const rewardForm = document.getElementById("rewardForm");
+const rewardTitle = document.getElementById("rewardTitle");
+const rewardCost = document.getElementById("rewardCost");
+const rewardDescription = document.getElementById("rewardDescription");
+const rewardListEl = document.getElementById("rewardList");
+const rewardHistoryEl = document.getElementById("rewardHistory");
+const rewardSubmitBtn = rewardForm.querySelector("button[type='submit']");
+
+// сброс формы наград
+function clearRewardForm() {
+  rewardEditingId = null;
+  rewardTitle.value = "";
+  rewardCost.value = "";
+  rewardDescription.value = "";
+  if (rewardSubmitBtn) rewardSubmitBtn.textContent = "Добавить награду";
+}
+
+rewardForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = rewardTitle.value.trim();
+  const cost = Number(rewardCost.value);
+  if (!title || !cost) return;
+  const description = rewardDescription.value.trim();
+
+  if (rewardEditingId) {
+    // режим редактирования
+    const idx = rewards.findIndex(r => r.id === rewardEditingId);
+    if (idx >= 0) {
+      rewards[idx].title = title;
+      rewards[idx].cost = cost;
+      rewards[idx].description = description;
+    }
+  } else {
+    // режим создания новой награды
+    const reward = { id: rewardIdCounter++, title, cost, description };
+    rewards.push(reward);
+  }
+
+  save(LS_KEYS.rewards, rewards);
+  clearRewardForm();
+  renderRewards();
+});
+
+// отрисовка списка наград
+function renderRewards() {
+  rewardListEl.innerHTML = "";
+  if (!rewards.length) {
+    rewardListEl.innerHTML = `<div class="empty">Пока нет наград.</div>`;
+    return;
+  }
+
+  rewards.forEach(r => {
+    const item = document.createElement("div");
+    item.className = "reward-item";
+    item.innerHTML = `
+      <div>
+        <div class="reward-name">${r.title}</div>
+        <div class="micro">${r.description || ""}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+        <div class="reward-cost">${r.cost} баллов</div>
+        <div style="display:flex;gap:4px;">
+          <button class="btn-ghost btn-sm" type="button" data-act="edit" data-id="${r.id}">Редактировать</button>
+          <button class="btn-ghost btn-sm" type="button" data-act="delete" data-id="${r.id}">Удалить</button>
+          <button class="btn-secondary btn-sm" type="button" data-act="claim" data-id="${r.id}">Получил</button>
+        </div>
+      </div>
+    `;
+
+    const editBtn = item.querySelector("button[data-act='edit']");
+    const deleteBtn = item.querySelector("button[data-act='delete']");
+    const claimBtn = item.querySelector("button[data-act='claim']");
+
+    // редактирование награды
+    editBtn.addEventListener("click", () => {
+      rewardEditingId = r.id;
+      rewardTitle.value = r.title;
+      rewardCost.value = r.cost;
+      rewardDescription.value = r.description || "";
+      if (rewardSubmitBtn) rewardSubmitBtn.textContent = "Обновить награду";
+      // скроллим к форме наград (если нужно)
+      rewardForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // удаление награды
+    deleteBtn.addEventListener("click", () => {
+      if (!confirm("Удалить награду?")) return;
+      rewards = rewards.filter(x => x.id !== r.id);
+      save(LS_KEYS.rewards, rewards);
+
+      // если удалили награду, которая была в режиме редактирования — очистить форму
+      if (rewardEditingId === r.id) {
+        clearRewardForm();
+      }
+
+      renderRewards();
+    });
+
+    // списание баллов — «Получил»
+    claimBtn.addEventListener("click", () => {
+      if (points < r.cost) {
+        alert("Недостаточно баллов для этой награды.");
+        return;
+      }
+      if (!confirm(`Списать ${r.cost} баллов за награду "${r.title}"?`)) return;
+      addPoints(-r.cost);
+      rewardHistory.push({
+        id: Date.now(),
+        title: r.title,
+        cost: r.cost,
+        date: todayISO(),
+      });
+      save(LS_KEYS.rewardHistory, rewardHistory);
+      renderRewardHistory();
+    });
+
+    rewardListEl.appendChild(item);
+  });
+}
+
+// история использования наград
+function renderRewardHistory() {
+  rewardHistoryEl.innerHTML = "";
+  if (!rewardHistory.length) {
+    rewardHistoryEl.innerHTML = `<div class="empty">История пока пустая.</div>`;
+    return;
+  }
+  const sorted = [...rewardHistory].sort((a,b) => b.date.localeCompare(a.date));
+  sorted.forEach(h => {
+    const row = document.createElement("div");
+    row.className = "reward-item";
+    row.innerHTML = `
+      <div>
+        <div class="reward-name">${h.title}</div>
+        <div class="micro">${h.date}</div>
+      </div>
+      <div class="reward-cost">-${h.cost}</div>
+    `;
+    rewardHistoryEl.appendChild(row);
+  });
+}
+
+
+// === ПОПАП ПО БАЛЛАМ ===
+const pointsInfoTrigger = document.getElementById("pointsInfoTrigger");
+pointsInfoTrigger.addEventListener("click", () => {
+  alert(
+    "Система баллов:\n\n" +
+    "• +5 баллов — за новую запись в дневнике\n" +
+    "• +1 балл — за день, когда привычка выполнена\n" +
+    "• Баллы можно тратить на награды, которые ты сам себе назначил.\n\n" +
+    "Баллы хранятся только на этом устройстве."
+  );
+});
+
+// === УЧЁТ АВТО ===
+const carForm = document.getElementById("carForm");
+const carDate = document.getElementById("carDate");
+const carModel = document.getElementById("carModel");
+const carYear = document.getElementById("carYear");
+const carMileage = document.getElementById("carMileage");
+const carCustomer = document.getElementById("carCustomer");
+const carPlate = document.getElementById("carPlate");
+const carDealer = document.getElementById("carDealer");
+const carViewedBy = document.getElementById("carViewedBy");
+const carDeposit = document.getElementById("carDeposit");
+const carPrice = document.getElementById("carPrice");
+const carFreight = document.getElementById("carFreight");
+const carStatus = document.getElementById("carStatus");
+const carDeclaration = document.getElementById("carDeclaration");
+const carMalso = document.getElementById("carMalso");
+const carTaxon = document.getElementById("carTaxon");
+const carFuel = document.getElementById("carFuel");
+const carTax = document.getElementById("carTax");
+const carTO = document.getElementById("carTO");
+const carTableBody = document.getElementById("carTableBody");
+const carEmptyState = document.getElementById("carEmptyState");
+const statusFilter = document.getElementById("statusFilter");
+const clearFilterBtn = document.getElementById("clearFilterBtn");
+const resetCarFormBtn = document.getElementById("resetCarFormBtn");
+const carSubmitBtn = document.getElementById("carSubmitBtn");
+const carFormTitle = document.getElementById("carFormTitle");
+const carFormSubtitle = document.getElementById("carFormSubtitle");
+const modelList = document.getElementById("modelList");
+const carSearchInput = document.getElementById("carSearch");
+
+const STATIC_MODELS = [
+  "Kia K3","Kia K4","Kia K5","Kia K7","Kia K8","Kia Sportage","Kia Sorento","Kia Carnival",
+  "Hyundai Sonata","Hyundai Grandeur","Hyundai Avante","Hyundai Palisade","Hyundai Tucson","Hyundai Santa Fe",
+  "BMW 320i","BMW 330e","BMW 520d","BMW 530i","BMW X3","BMW X5",
+  "Mercedes C200","Mercedes C220d","Mercedes E200","Mercedes E220d","Mercedes GLC 220d",
+  "Audi A4","Audi A6","Audi Q5"
+];
+
+function resetCarForm() {
+  carEditingId = null;
+  carDate.value = todayISO();
+  carModel.value = "";
+  carYear.value = "";
+  carMileage.value = "";
+  carCustomer.value = "";
+  carPlate.value = "";
+  carDealer.value = "";
+  carViewedBy.value = "";
+  carDeposit.value = "";
+  carPrice.value = "";
+  carFreight.value = "";
+  carStatus.value = "";
+  carDeclaration.value = "";
+  carMalso.value = "";
+  carTaxon.value = "";
+  carFuel.value = "";
+  carTax.value = "";
+  carTO.value = "";
+  carSubmitBtn.textContent = "💾 Сохранить авто";
+  carFormTitle.textContent = "Добавить автомобиль";
+  carFormSubtitle.textContent = "Заполни важное, остальное можно дописать позже.";
+}
+resetCarFormBtn.addEventListener("click", resetCarForm);
+
+// форматирование чисел KRW
+function formatKRW(inputEl) {
+  let value = inputEl.value.replace(/[^\d]/g, "");
+  if (!value) {
+    inputEl.value = "";
+    return;
+  }
+  const num = parseInt(value, 10);
+  if (isNaN(num)) {
+    inputEl.value = "";
+    return;
+  }
+  inputEl.value = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(num);
+}
+[carDeposit, carPrice, carFreight, carDeclaration, carMalso, carTaxon, carFuel, carTax, carTO]
+  .forEach(el => {
+    el.addEventListener("blur", () => formatKRW(el));
+  });
+
+carForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const obj = {
+    id: carEditingId || carIdCounter++,
+    date: carDate.value || todayISO(),
+    model: carModel.value.trim(),
+    year: carYear.value.trim(),
+    mileage: carMileage.value.trim(),
+    customer: carCustomer.value.trim(),
+    plate: carPlate.value.trim(),
+    dealer: carDealer.value.trim(),
+    viewedBy: carViewedBy.value.trim(),
+    deposit: carDeposit.value.trim(),
+    price: carPrice.value.trim(),
+    freight: carFreight.value.trim(),
+    status: carStatus.value || "",
+    declaration: carDeclaration.value.trim(),
+    malso: carMalso.value.trim(),
+    taxon: carTaxon.value.trim(),
+    fuel: carFuel.value.trim(),
+    tax: carTax.value.trim(),
+    to: carTO.value.trim(),
+  };
+  if (!obj.model || !obj.status) return;
+  const idx = cars.findIndex(c => c.id === carEditingId);
+  if (idx >= 0) {
+    cars[idx] = obj;
+  } else {
+    cars.push(obj);
+  }
+  save(LS_KEYS.cars, cars);
+  resetCarForm();
+  renderCarTable();
+  renderModelDatalist();
+});
+
+// текст поиска
+carSearchInput.addEventListener("input", () => {
+  carSearchQuery = carSearchInput.value.trim().toLowerCase();
+  renderCarTable();
+});
+
+function statusLabel(status) {
+  switch (status) {
+    case "deposit": return { text: "Внесли залог", cls: "status-deposit" };
+    case "bought": return { text: "Выкуплен", cls: "status-bought" };
+    case "shipped": return { text: "Отправлен", cls: "status-shipped" };
+    case "docs": return { text: "Документы бухгалтеру", cls: "status-docs" };
+    case "tax": return { text: "Возврат получен", cls: "status-tax" };
+    default: return { text: "", cls: "" };
+  }
+}
+
+function carMatchesSearch(c, query) {
+  if (!query) return true;
+  const fields = [
+    c.date, c.model, c.year, c.mileage, c.customer, c.plate, c.dealer,
+    c.viewedBy, c.deposit, c.price, c.freight, c.declaration, c.malso,
+    c.taxon, c.fuel, c.tax, c.to
+  ];
+  const text = fields.map(v => (v || "").toString().toLowerCase()).join(" ");
+  const st = statusLabel(c.status).text.toLowerCase();
+  return text.includes(query) || st.includes(query);
+}
+
+function renderCarTable() {
+  carTableBody.innerHTML = "";
+  let list = [...cars];
+  const filter = statusFilter.value;
+  if (filter) list = list.filter(c => c.status === filter);
+  if (carSearchQuery) list = list.filter(c => carMatchesSearch(c, carSearchQuery));
+
+  if (!list.length) {
+    carEmptyState.style.display = "block";
+    return;
+  }
+  carEmptyState.style.display = "none";
+
+  list.forEach((c, idx) => {
+    const tr = document.createElement("tr");
+    const st = statusLabel(c.status);
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td>${c.date || ""}</td>
+      <td>${c.model || ""}</td>
+      <td>${c.year || ""}</td>
+      <td>${c.mileage || ""}</td>
+      <td>${c.customer || ""}</td>
+      <td>${c.plate || ""}</td>
+      <td>${c.dealer || ""}</td>
+      <td>${c.viewedBy || ""}</td>
+      <td>${c.deposit || ""}</td>
+      <td>${c.price || ""}</td>
+      <td>${c.freight || ""}</td>
+      <td><span class="status-pill ${st.cls}">${st.text}</span></td>
+      <td>${c.declaration || ""}</td>
+      <td>${c.malso || ""}</td>
+      <td>${c.taxon || ""}</td>
+      <td>${c.fuel || ""}</td>
+      <td>${c.tax || ""}</td>
+      <td>${c.to || ""}</td>
+      <td class="car-actions">
+        <button data-id="${c.id}" data-act="edit">Ред.</button>
+        <button data-id="${c.id}" data-act="del">Удл.</button>
+      </td>
+    `;
+    carTableBody.appendChild(tr);
+  });
+}
+
+statusFilter.addEventListener("change", renderCarTable);
+clearFilterBtn.addEventListener("click", () => {
+  statusFilter.value = "";
+  carSearchInput.value = "";
+  carSearchQuery = "";
+  renderCarTable();
+});
+
+carTableBody.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-id]");
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  const act = btn.dataset.act;
+  const car = cars.find(c => c.id === id);
+  if (!car) return;
+  if (act === "edit") {
+    carEditingId = id;
+    carDate.value = car.date || todayISO();
+    carModel.value = car.model || "";
+    carYear.value = car.year || "";
+    carMileage.value = car.mileage || "";
+    carCustomer.value = car.customer || "";
+    carPlate.value = car.plate || "";
+    carDealer.value = car.dealer || "";
+    carViewedBy.value = car.viewedBy || "";
+    carDeposit.value = car.deposit || "";
+    carPrice.value = car.price || "";
+    carFreight.value = car.freight || "";
+    carStatus.value = car.status || "";
+    carDeclaration.value = car.declaration || "";
+    carMalso.value = car.malso || "";
+    carTaxon.value = car.taxon || "";
+    carFuel.value = car.fuel || "";
+    carTax.value = car.tax || "";
+    carTO.value = car.to || "";
+    carSubmitBtn.textContent = "💾 Обновить авто";
+    carFormTitle.textContent = "Редактирование автомобиля";
+    carFormSubtitle.textContent = "Исправь поля и нажми «Обновить авто».";
+    sections.cars.scrollIntoView({ behavior: "smooth" });
+  } else if (act === "del") {
+    if (!confirm("Удалить запись по этому авто?")) return;
+    cars = cars.filter(c => c.id !== id);
+    save(LS_KEYS.cars, cars);
+    renderCarTable();
+    renderModelDatalist();
+  }
+}
+
+);
+
+function renderModelDatalist() {
+  const set = new Set(STATIC_MODELS);
+  cars.forEach(c => {
+    if (c.model) set.add(c.model);
+  });
+  modelList.innerHTML = "";
+  Array.from(set).sort().forEach(m => {
+    const opt = document.createElement("option");
+    opt.value = m;
+    modelList.appendChild(opt);
+  });
+}
+
+// === ВИШЛИСТ ===
+const giftForm = document.getElementById("giftForm");
+const giftTitle = document.getElementById("giftTitle");
+const giftVisibility = document.getElementById("giftVisibility");
+const giftLink = document.getElementById("giftLink");
+const giftImageFile = document.getElementById("giftImageFile");
+const giftNotes = document.getElementById("giftNotes");
+const giftListEl = document.getElementById("giftList");
+const giftEmptyState = document.getElementById("giftEmptyState");
+const giftCount = document.getElementById("giftCount");
+const resetGiftFormBtn = document.getElementById("resetGiftFormBtn");
+
+resetGiftFormBtn.addEventListener("click", () => {
+  giftTitle.value = "";
+  giftVisibility.value = "self";
+  giftLink.value = "";
+  if (giftImageFile) giftImageFile.value = "";
+  giftNotes.value = "";
+});
+
+giftForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = giftTitle.value.trim();
+  if (!title) return;
+
+  // одно поле-источник для описания
+  const description = giftNotes.value.trim();
+  const nowIso = new Date().toISOString();
+
+  const baseGift = {
+    id: giftIdCounter++,           // локальный id, потом можем заменить на Firestore id
+    ownerId: "vasya",              // владелец списка (на будущее под Firebase)
+
+    title,
+    description,                   // «правильное» поле описания
+    notes: description,            // дублируем в старое поле, чтобы рендер не ломать
+
+    visibility: giftVisibility.value, // self | wife | friends
+
+    link: giftLink.value.trim() || null,
+    price: null,                   // на будущее
+    currency: "KRW",
+
+    imageUrl: null,                // под Firebase Storage
+    imageData: null,               // сейчас храним base64
+
+    reserved: false,
+    reservedAt: null,
+    reservedByType: null,          // "wife" | "friend" | "owner" | null
+    reservedByNote: "",            // подпись при желании
+
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+
+  const file = giftImageFile && giftImageFile.files && giftImageFile.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      baseGift.imageData = reader.result;
+      gifts.push(baseGift);
+      save(LS_KEYS.gifts, gifts);
+      resetGiftFormBtn.click();
+      renderGifts();
+    };
+    reader.readAsDataURL(file);
+  } else {
+    gifts.push(baseGift);
+    save(LS_KEYS.gifts, gifts);
+    resetGiftFormBtn.click();
+    renderGifts();
+  }
+});
+
+function visibilityLabel(vis) {
+  if (vis === "wife") return { text: "Мне и жене", cls: "wife" };
+  if (vis === "friends") return { text: "Для друзей", cls: "friends" };
+  return { text: "Только мне", cls: "" };
+}
+
+function renderGifts() {
+  giftListEl.innerHTML = "";
+
+  // 1. Фильтруем подарки по режиму
+  let visibleGifts = gifts;
+  if (APP_MODE === "wife") {
+    visibleGifts = gifts.filter(g =>
+      g.visibility === "wife" || g.visibility === "all"
+    );
+  } else if (APP_MODE === "friends") {
+    visibleGifts = gifts.filter(g =>
+      g.visibility === "friends" || g.visibility === "all"
+    );
+  }
+
+  // 2. Счётчик и пустое состояние
+  giftCount.textContent = visibleGifts.length;
+  if (!visibleGifts.length) {
+    giftEmptyState.style.display = "block";
+    return;
+  }
+  giftEmptyState.style.display = "none";
+
+  // 3. Рендер карточек
+  visibleGifts.forEach(g => {
+    const card = document.createElement("div");
+    card.className = "gift-card";
+
+    const vis = visibilityLabel(g.visibility);
+    let imageHTML = "";
+    if (g.imageData) {
+      imageHTML = `<img src="${g.imageData}" alt="gift image" class="gift-image" />`;
+    }
+
+    const reservedText = g.reserved
+      ? "Подарок уже зарезервирован"
+      : "Пока свободен";
+
+    const reserveBtnLabel = g.reserved ? "Снять бронь" : "Зарезервировать";
+
+    // какие кнопки показывать — зависит от режима
+    let actionsHTML = "";
+    if (APP_MODE === "owner" || APP_MODE === "wife" || APP_MODE === "friends") {
+      actionsHTML += `
+        <button class="btn-secondary btn-sm" data-act="toggle" data-id="${g.id}">
+          ${reserveBtnLabel}
+        </button>
+      `;
+      if (APP_MODE === "owner") {
+        actionsHTML += `
+          <button class="btn-ghost btn-sm" data-act="delete" data-id="${g.id}">
+            Удалить
+          </button>
+        `;
+      }
+    }
+
+    card.innerHTML = `
+      <div class="gift-header">
+        <div class="gift-title">${g.title}</div>
+        <div class="gift-visibility ${vis.cls}">${vis.text}</div>
+      </div>
+      ${imageHTML}
+      <div class="gift-notes">${g.notes || ""}</div>
+      ${
+        g.link
+          ? `<a class="gift-link" href="${g.link}" target="_blank" rel="noopener noreferrer">Ссылка на покупку</a>`
+          : ""
+      }
+      <div class="gift-footer">
+        <div class="gift-reserved ${g.reserved ? "on" : ""}">
+          ${reservedText}
+        </div>
+        <div class="gift-actions">
+          ${actionsHTML}
+        </div>
+      </div>
+    `;
+    giftListEl.appendChild(card);
+  });
+}
+giftListEl.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-id]");
+  if (!btn) return;
+
+  const id = Number(btn.dataset.id);
+  const act = btn.dataset.act;
+  const g = gifts.find(x => x.id === id);
+  if (!g) return;
+
+  if (act === "toggle") {
+    const nowIso = new Date().toISOString();
+
+    if (!g.reserved) {
+      // ставим бронь
+      g.reserved = true;
+      g.reservedAt = nowIso;
+
+      if (APP_MODE === "wife") {
+        g.reservedByType = "wife";
+      } else if (APP_MODE === "friends") {
+        g.reservedByType = "friend";
+      } else {
+        // режим Васи
+        g.reservedByType = "owner";
+      }
+
+      // reservedByNote можно будет добавлять позже из отдельного поля
+    } else {
+      // снимаем бронь
+      g.reserved = false;
+      g.reservedAt = null;
+      g.reservedByType = null;
+      g.reservedByNote = "";
+    }
+
+    g.updatedAt = nowIso;
+    save(LS_KEYS.gifts, gifts);
+    renderGifts();
+  } else if (act === "delete") {
+    // удалять подарки может только Вася
+    if (APP_MODE !== "owner") return;
+    if (!confirm("Удалить подарок из списка?")) return;
+    gifts = gifts.filter(x => x.id !== id);
+    save(LS_KEYS.gifts, gifts);
+    renderGifts();
+  }
+});
+
+
+
+// === ИНИЦИАЛИЗАЦИЯ ===
+function init() {
+  setPoints(points);
+  clearDiaryForm(true);
+  renderDiaryHistory();
+  renderHabits();
+  renderRewards();
+  renderRewardHistory();
+  resetCarForm();
+  renderCarTable();
+  renderModelDatalist();
+  renderGifts();
+  initCalendar();
+  applyModeVisibility();
+}
+
+init();
+</script>
+</body>
+</html>
