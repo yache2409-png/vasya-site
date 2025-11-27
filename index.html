@@ -5,284 +5,396 @@
   <title>Личный кабинет Васи</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
-    :root{
-      --bg:#f5f6fa;
-      --card:#ffffff;
-      --border:#d5d9e4;
-      --accent:#215bff;
-      --accent-soft:#e3ecff;
-      --accent-green:#16a34a;
-      --accent-green-soft:#dcfce7;
-      --text:#111827;
-      --text-muted:#6b7280;
-      --radius-lg:14px;
-      --radius-md:10px;
-      --shadow:0 10px 30px rgba(15,23,42,.12);
+  :root{
+    --bg:#f5f6fa;
+    --card:#ffffff;
+    --border:#d5d9e4;
+    --accent:#215bff;
+    --accent-soft:#e3ecff;
+    --accent-green:#16a34a;
+    --accent-green-soft:#dcfce7;
+    --text:#111827;
+    --text-muted:#6b7280;
+    --radius-lg:14px;
+    --radius-md:10px;
+    --shadow:0 10px 30px rgba(15,23,42,.12);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+
+  header{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 16px;
+    background:rgba(248,249,252,.96);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(10px);
+  }
+
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:30px;height:30px;border-radius:12px;
+    background:radial-gradient(circle at 20% 0,#32b768 0,#0f766e 45%,#0b1120 100%);
+    display:flex;align-items:center;justify-content:center;
+    color:#e0ffef;font-weight:600;
+    box-shadow:0 0 0 2px rgba(50,183,104,.35),0 8px 20px rgba(15,23,42,.35);
+  }
+  .brand-text{display:flex;flex-direction:column;gap:2px;}
+  .brand-title{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+  .brand-sub{font-size:12px;color:var(--text-muted);}
+
+  nav{display:flex;flex-wrap:wrap;gap:6px;}
+
+  .nav-btn{
+    border-radius:999px;border:1px solid transparent;
+    padding:6px 12px;background:transparent;
+    color:var(--text-muted);font-size:13px;
+    display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  }
+  .nav-btn span.icon{font-size:16px;}
+  .nav-btn.active{
+    background:#1d4ed8;color:#f9fafb;border-color:#1d4ed8;
+    box-shadow:0 8px 18px rgba(37,99,235,.35);
+  }
+  .nav-btn:not(.active):hover{
+    background:#fff;border-color:var(--border);color:var(--text);
+  }
+
+  .points-badge{
+    padding:6px 10px;border-radius:999px;
+    background:var(--accent-green-soft);
+    border:1px solid rgba(22,163,74,.4);
+    font-size:12px;display:flex;align-items:center;gap:6px;
+    white-space:nowrap;cursor:pointer;
+  }
+  .points-badge strong{font-size:14px;}
+
+  main{
+    max-width:1160px;
+    margin:0 auto;
+    padding:18px 14px 26px;
+  }
+
+  .section{display:none;animation:fade .2s ease-out;}
+  .section.active{display:block;}
+
+  @keyframes fade{
+    from{opacity:0;transform:translateY(4px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .section-header{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:14px;
+  }
+
+  .section-title{
+    font-size:20px;font-weight:600;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title .icon{font-size:20px;}
+  .section-sub{font-size:13px;color:var(--text-muted);margin-top:3px;}
+
+  .pill{
+    padding:5px 11px;border-radius:999px;
+    background:var(--accent-soft);
+    border:1px solid rgba(33,91,255,.3);
+    font-size:11px;color:#1e3a8a;
+  }
+
+  .grid-2{
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(0,1.4fr);
+    gap:16px;
+  }
+  @media (max-width:880px){
+    .grid-2{grid-template-columns:minmax(0,1fr);}
+  }
+
+  .card{
+    background:var(--card);border-radius:var(--radius-lg);
+    border:1px solid var(--border);
+    padding:14px 16px 16px;
+    box-shadow:var(--shadow);
+  }
+  .card-header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;margin-bottom:10px;
+  }
+  .card-title{font-size:15px;font-weight:600;}
+  .card-sub{font-size:12px;color:var(--text-muted);margin-top:3px;}
+
+  label{
+    font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="url"],
+  select,
+  textarea{
+    width:100%;padding:7px 9px;border-radius:var(--radius-md);
+    border:1px solid var(--border);background:#f9fafb;
+    color:var(--text);font-family:inherit;font-size:13px;outline:none;
+  }
+  textarea{min-height:70px;resize:vertical;}
+  input:focus,select:focus,textarea:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 1px rgba(33,91,255,.25);
+    background:#fff;
+  }
+
+  .row{display:flex;gap:10px;}
+  .row>*{flex:1;}
+  @media (max-width:640px){.row{flex-direction:column;}}
+
+  .btn{
+    border-radius:999px;border:none;cursor:pointer;
+    padding:8px 16px;font-size:13px;
+    display:inline-flex;align-items:center;gap:6px;
+    font-weight:500;background:var(--accent);color:#f9fafb;
+  }
+  .btn:hover{background:#1d4ed8;}
+  .btn-secondary{background:#e5e7eb;color:#111827;}
+  .btn-secondary:hover{background:#d1d5db;}
+  .btn-ghost{background:#fff;border:1px solid var(--border);color:var(--text-muted);}
+  .btn-ghost:hover{background:#f3f4f6;}
+  .btn-sm{padding:6px 12px;font-size:12px;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+  .chip{
+    padding:4px 9px;border-radius:999px;
+    border:1px solid var(--border);background:#f3f4f6;
+    font-size:11px;cursor:pointer;color:var(--text-muted);
+  }
+  .chip.active{
+    background:var(--accent-soft);border-color:var(--accent);
+    color:#1d4ed8;
+  }
+
+  .micro{font-size:11px;color:var(--text-muted);}
+  .empty{font-size:12px;color:var(--text-muted);padding:6px 2px;}
+
+  .history-list{
+    margin-top:6px;max-height:120px;overflow-y:auto;
+    border-radius:10px;border:1px solid var(--border);
+    background:#f9fafb;padding:6px;
+  }
+  .history-item{
+    font-size:12px;padding:3px 6px;border-radius:6px;
+    display:flex;align-items:center;justify-content:space-between;
+    cursor:pointer;
+  }
+  .history-item:hover{background:#e5e7eb;}
+  .history-item.active{background:#dbeafe;color:#1d4ed8;}
+
+  .habit-list{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+  .habit-item{
+    display:flex;justify-content:space-between;gap:8px;
+    padding:6px 8px;border-radius:10px;
+    background:#f9fafb;border:1px solid var(--border);
+  }
+  .habit-title{font-size:13px;font-weight:500;display:flex;gap:4px;align-items:center;}
+  .habit-meta{font-size:11px;color:var(--text-muted);}
+  .habit-controls{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+  .counter-controls{display:inline-flex;align-items:center;gap:4px;font-size:12px;}
+  .counter-btn{
+    width:20px;height:20px;border-radius:999px;
+    border:1px solid var(--border);background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:12px;
+  }
+  .counter-btn:hover{background:#e5e7eb;}
+
+  .calendar{
+    border-radius:14px;border:1px solid var(--border);
+    background:#f9fafb;padding:8px 10px 10px;margin-bottom:8px;
+  }
+  .calendar-header{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;
+  }
+  .calendar-header button{
+    border:none;background:transparent;cursor:pointer;
+    padding:2px 6px;border-radius:999px;font-size:14px;
+  }
+  .calendar-header button:hover{background:#e5e7eb;}
+
+  .calendar-grid{
+    display:grid;grid-template-columns:repeat(7,1fr);
+    gap:2px;font-size:11px;
+  }
+  .calendar-day-name{text-align:center;color:var(--text-muted);padding:2px 0;}
+
+  .calendar-cell{
+    min-height:30px;padding:2px 3px;border-radius:8px;
+    cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;
+  }
+  .calendar-cell.disabled{opacity:.2;cursor:default;}
+  .calendar-cell .date-num{font-size:11px;color:var(--text-muted);}
+  .calendar-cell.has-entry{background:#eef2ff;border:1px solid #c7d2fe;}
+  .calendar-cell.today{box-shadow:0 0 0 1px #60a5fa;background:#eff6ff;}
+
+  .calendar-emojis{
+    font-size:12px;margin-top:2px;
+    display:flex;flex-wrap:wrap;gap:2px;line-height:1.2;
+  }
+
+  .calendar-cell.day-full{
+    background:#dcfce7;
+    border:1px solid #16a34a;
+  }
+  .calendar-cell.day-partial{
+    background:#fef9c3;
+    border:1px solid #eab308;
+  }
+  .calendar-cell.day-empty{
+    background:#eff6ff;
+    border:1px solid #60a5fa;
+  }
+
+  .reward-list,
+  .reward-history{
+    margin-top:6px;max-height:140px;overflow-y:auto;
+    border-radius:10px;border:1px solid var(--border);
+    background:#f9fafb;padding:6px;
+  }
+  .reward-item{
+    display:flex;justify-content:space-between;gap:8px;
+    padding:4px 6px;border-radius:6px;
+  }
+  .reward-item:nth-child(odd){background:#fff;}
+  .reward-name{font-size:13px;font-weight:500;}
+  .reward-cost{font-size:12px;color:var(--accent-green);}
+
+  .table-wrapper{
+    margin-top:8px;border-radius:14px;border:1px solid var(--border);
+    overflow:auto;background:#fff;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+  }
+  th,td{
+    padding:6px 7px;
+    border-bottom:1px solid #e5e7eb;
+    white-space:nowrap;
+    text-align:left;
+  }
+  thead{background:#f3f4f6;}
+  th{
+    font-size:11px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.04em;
+    color:var(--text-muted);
+  }
+
+  .status-pill{
+    padding:3px 8px;border-radius:999px;font-size:11px;border:1px solid;
+  }
+  .status-deposit{border-color:#f59e0b;color:#92400e;background:#fef3c7;}
+  .status-bought{border-color:#16a34a;color:#166534;background:#dcfce7;}
+  .status-shipped{border-color:#2563eb;color:#1d4ed8;background:#dbeafe;}
+  .status-docs{border-color:#a855f7;color:#6b21a8;background:#f3e8ff;}
+  .status-tax{border-color:#0f766e;color:#115e59;background:#ccfbf1;}
+
+  .car-actions button{
+    border:none;background:transparent;cursor:pointer;
+    font-size:12px;color:var(--text-muted);padding:2px 4px;
+  }
+  .car-actions button:hover{color:var(--text);text-decoration:underline;}
+
+  .wishlist-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:12px;margin-top:10px;
+  }
+
+  .gift-card{
+    border-radius:14px;border:1px solid var(--border);
+    background:#fff;padding:10px 11px 11px;
+    display:flex;flex-direction:column;gap:6px;min-height:120px;
+  }
+  .gift-header{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+  .gift-title{font-size:14px;font-weight:600;}
+  .gift-visibility{
+    font-size:11px;padding:3px 7px;border-radius:999px;
+    border:1px solid var(--border);background:#f9fafb;white-space:nowrap;
+  }
+  .gift-visibility.wife{border-color:#f59e0b;background:#fffbeb;color:#92400e;}
+  .gift-visibility.friends{border-color:#0ea5e9;background:#ecfeff;color:#075985;}
+
+  .gift-notes{font-size:12px;color:var(--text-muted);}
+  .gift-link{font-size:12px;color:#1d4ed8;text-decoration:none;word-break:break-all;}
+  .gift-link:hover{text-decoration:underline;}
+
+  .gift-footer{
+    display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;
+  }
+  .gift-reserved{
+    font-size:11px;color:#166534;background:#dcfce7;
+    border-radius:999px;padding:2px 8px;
+  }
+
+  .gift-image{
+    width:100%;
+    border-radius:10px;
+    object-fit:cover;
+    max-height:150px;
+  }
+
+  /* === Специфика для блока "Учёт авто" === */
+
+  /* форма авто: ровная сетка */
+  .car-form .row{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    column-gap:10px;
+    row-gap:8px;
+  }
+  .car-form .row > div{min-width:0;}
+
+  @media (max-width:900px){
+    .car-form .row{
+      grid-template-columns:repeat(2,minmax(0,1fr));
     }
-    *{box-sizing:border-box;}
-    body{
-      margin:0;
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:var(--bg);
-      color:var(--text);
+  }
+  @media (max-width:540px){
+    .car-form .row{
+      grid-template-columns:repeat(1,minmax(0,1fr));
     }
-    header{
-      position:sticky;top:0;z-index:10;
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
-      padding:10px 16px;
-      background:rgba(248,249,252,.96);
-      border-bottom:1px solid var(--border);
-      backdrop-filter:blur(10px);
-    }
-    .brand{display:flex;align-items:center;gap:10px;}
-    .brand-mark{
-      width:30px;height:30px;border-radius:12px;
-      background:radial-gradient(circle at 20% 0,#32b768 0,#0f766e 45%,#0b1120 100%);
-      display:flex;align-items:center;justify-content:center;
-      color:#e0ffef;font-weight:600;
-      box-shadow:0 0 0 2px rgba(50,183,104,.35),0 8px 20px rgba(15,23,42,.35);
-    }
-    .brand-text{display:flex;flex-direction:column;gap:2px;}
-    .brand-title{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
-    .brand-sub{font-size:12px;color:var(--text-muted);}
-    nav{display:flex;flex-wrap:wrap;gap:6px;}
-    .nav-btn{
-      border-radius:999px;border:1px solid transparent;
-      padding:6px 12px;background:transparent;
-      color:var(--text-muted);font-size:13px;
-      display:inline-flex;align-items:center;gap:6px;cursor:pointer;
-    }
-    .nav-btn span.icon{font-size:16px;}
-    .nav-btn.active{
-      background:#1d4ed8;color:#f9fafb;border-color:#1d4ed8;
-      box-shadow:0 8px 18px rgba(37,99,235,.35);
-    }
-    .nav-btn:not(.active):hover{
-      background:#fff;border-color:var(--border);color:var(--text);
-    }
-    .points-badge{
-      padding:6px 10px;border-radius:999px;
-      background:var(--accent-green-soft);
-      border:1px solid rgba(22,163,74,.4);
-      font-size:12px;display:flex;align-items:center;gap:6px;
-      white-space:nowrap;cursor:pointer;
-    }
-    .points-badge strong{font-size:14px;}
-    main{
-      max-width:1120px;margin:0 auto;
-      padding:18px 14px 26px;
-    }
-    .section{display:none;animation:fade .2s ease-out;}
-    .section.active{display:block;}
-    @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
-    .section-header{
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
-      margin-bottom:14px;
-    }
-    .section-title{
-      font-size:20px;font-weight:600;
-      display:flex;align-items:center;gap:8px;
-    }
-    .section-title .icon{font-size:20px;}
-    .section-sub{font-size:13px;color:var(--text-muted);margin-top:3px;}
-    .pill{
-      padding:5px 11px;border-radius:999px;
-      background:var(--accent-soft);
-      border:1px solid rgba(33,91,255,.3);
-      font-size:11px;color:#1e3a8a;
-    }
-    .grid-2{
-      display:grid;
-      grid-template-columns:minmax(0,1.6fr) minmax(0,1.4fr);
-      gap:16px;
-    }
-    @media (max-width:880px){.grid-2{grid-template-columns:minmax(0,1fr);}}
-    .card{
-      background:var(--card);border-radius:var(--radius-lg);
-      border:1px solid var(--border);
-      padding:14px 16px 16px;
-      box-shadow:var(--shadow);
-    }
-    .card-header{
-      display:flex;align-items:center;justify-content:space-between;
-      gap:10px;margin-bottom:10px;
-    }
-    .card-title{font-size:15px;font-weight:600;}
-    .card-sub{font-size:12px;color:var(--text-muted);margin-top:3px;}
-    label{
-      font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;
-    }
-    input[type="text"],input[type="number"],input[type="date"],input[type="url"],select,textarea{
-      width:100%;padding:7px 9px;border-radius:var(--radius-md);
-      border:1px solid var(--border);background:#f9fafb;
-      color:var(--text);font-family:inherit;font-size:13px;outline:none;
-    }
-    textarea{min-height:70px;resize:vertical;}
-    input:focus,select:focus,textarea:focus{
-      border-color:var(--accent);
-      box-shadow:0 0 0 1px rgba(33,91,255,.25);
-      background:#fff;
-    }
-    .row{display:flex;gap:10px;}
-    .row>*{flex:1;}
-    @media (max-width:640px){.row{flex-direction:column;}}
-    .btn{
-      border-radius:999px;border:none;cursor:pointer;
-      padding:8px 16px;font-size:13px;
-      display:inline-flex;align-items:center;gap:6px;
-      font-weight:500;background:var(--accent);color:#f9fafb;
-    }
-    .btn:hover{background:#1d4ed8;}
-    .btn-secondary{background:#e5e7eb;color:#111827;}
-    .btn-secondary:hover{background:#d1d5db;}
-    .btn-ghost{background:#fff;border:1px solid var(--border);color:var(--text-muted);}
-    .btn-ghost:hover{background:#f3f4f6;}
-    .btn-sm{padding:6px 12px;font-size:12px;}
-    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
-    .chip{
-      padding:4px 9px;border-radius:999px;
-      border:1px solid var(--border);background:#f3f4f6;
-      font-size:11px;cursor:pointer;color:var(--text-muted);
-    }
-    .chip.active{
-      background:var(--accent-soft);border-color:var(--accent);
-      color:#1d4ed8;
-    }
-    .micro{font-size:11px;color:var(--text-muted);}
-    .empty{font-size:12px;color:var(--text-muted);padding:6px 2px;}
-    .history-list{
-      margin-top:6px;max-height:120px;overflow-y:auto;
-      border-radius:10px;border:1px solid var(--border);
-      background:#f9fafb;padding:6px;
-    }
-    .history-item{
-      font-size:12px;padding:3px 6px;border-radius:6px;
-      display:flex;align-items:center;justify-content:space-between;
-      cursor:pointer;
-    }
-    .history-item:hover{background:#e5e7eb;}
-    .history-item.active{background:#dbeafe;color:#1d4ed8;}
-    .habit-list{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
-    .habit-item{
-      display:flex;justify-content:space-between;gap:8px;
-      padding:6px 8px;border-radius:10px;
-      background:#f9fafb;border:1px solid var(--border);
-    }
-    .habit-title{font-size:13px;font-weight:500;display:flex;gap:4px;align-items:center;}
-    .habit-meta{font-size:11px;color:var(--text-muted);}
-    .habit-controls{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
-    .counter-controls{display:inline-flex;align-items:center;gap:4px;font-size:12px;}
-    .counter-btn{
-      width:20px;height:20px;border-radius:999px;
-      border:1px solid var(--border);background:#fff;
-      display:flex;align-items:center;justify-content:center;
-      cursor:pointer;font-size:12px;
-    }
-    .counter-btn:hover{background:#e5e7eb;}
-    .calendar{
-      border-radius:14px;border:1px solid var(--border);
-      background:#f9fafb;padding:8px 10px 10px;margin-bottom:8px;
-    }
-    .calendar-header{
-      display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;
-    }
-    .calendar-header button{
-      border:none;background:transparent;cursor:pointer;
-      padding:2px 6px;border-radius:999px;font-size:14px;
-    }
-    .calendar-header button:hover{background:#e5e7eb;}
-    .calendar-grid{
-      display:grid;grid-template-columns:repeat(7,1fr);
-      gap:2px;font-size:11px;
-    }
-    .calendar-day-name{text-align:center;color:var(--text-muted);padding:2px 0;}
-    .calendar-cell{
-  min-height:30px;padding:2px 3px;border-radius:8px;
-  cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;
-}
-.calendar-cell.disabled{opacity:.2;cursor:default;}
-.calendar-cell .date-num{font-size:11px;color:var(--text-muted);}
-.calendar-cell.has-entry{background:#eef2ff;border:1px solid #c7d2fe;}
-.calendar-cell.today{box-shadow:0 0 0 1px #60a5fa;background:#eff6ff;}
-.calendar-emojis{
-  font-size:12px;margin-top:2px;
-  display:flex;flex-wrap:wrap;gap:2px;line-height:1.2;
-}
-.calendar-cell.day-full{
-  background:#dcfce7;
-  border:1px solid #16a34a;
-}
-.calendar-cell.day-partial{
-  background:#fef9c3;
-  border:1px solid #eab308;
-}
-.calendar-cell.day-empty{
-  background:#eff6ff;
-  border:1px solid #60a5fa;
-}
-    .reward-list,.reward-history{
-      margin-top:6px;max-height:140px;overflow-y:auto;
-      border-radius:10px;border:1px solid var(--border);
-      background:#f9fafb;padding:6px;
-    }
-    .reward-item{
-      display:flex;justify-content:space-between;gap:8px;
-      padding:4px 6px;border-radius:6px;
-    }
-    .reward-item:nth-child(odd){background:#fff;}
-    .reward-name{font-size:13px;font-weight:500;}
-    .reward-cost{font-size:12px;color:var(--accent-green);}
-    .table-wrapper{margin-top:8px;border-radius:14px;border:1px solid var(--border);overflow:auto;background:#fff;}
-    table{width:100%;border-collapse:collapse;font-size:12px;}
-    th,td{padding:6px 7px;border-bottom:1px solid #e5e7eb;white-space:nowrap;text-align:left;}
-    thead{background:#f3f4f6;}
-    th{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);}
-    .status-pill{
-      padding:3px 8px;border-radius:999px;font-size:11px;border:1px solid;
-    }
-    .status-deposit{border-color:#f59e0b;color:#92400e;background:#fef3c7;}
-    .status-bought{border-color:#16a34a;color:#166534;background:#dcfce7;}
-    .status-shipped{border-color:#2563eb;color:#1d4ed8;background:#dbeafe;}
-    .status-docs{border-color:#a855f7;color:#6b21a8;background:#f3e8ff;}
-    .status-tax{border-color:#0f766e;color:#115e59;background:#ccfbf1;}
-    .car-actions button{
-      border:none;background:transparent;cursor:pointer;
-      font-size:12px;color:var(--text-muted);padding:2px 4px;
-    }
-    .car-actions button:hover{color:var(--text);text-decoration:underline;}
-    .wishlist-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
-      gap:12px;margin-top:10px;
-    }
-    .gift-card{
-      border-radius:14px;border:1px solid var(--border);
-      background:#fff;padding:10px 11px 11px;
-      display:flex;flex-direction:column;gap:6px;min-height:120px;
-    }
-    .gift-header{display:flex;justify-content:space-between;align-items:center;gap:6px;}
-    .gift-title{font-size:14px;font-weight:600;}
-    .gift-visibility{
-      font-size:11px;padding:3px 7px;border-radius:999px;
-      border:1px solid var(--border);background:#f9fafb;white-space:nowrap;
-    }
-    .gift-visibility.wife{border-color:#f59e0b;background:#fffbeb;color:#92400e;}
-    .gift-visibility.friends{border-color:#0ea5e9;background:#ecfeff;color:#075985;}
-    .gift-notes{font-size:12px;color:var(--text-muted);}
-    .gift-link{font-size:12px;color:#1d4ed8;text-decoration:none;word-break:break-all;}
-    .gift-link:hover{text-decoration:underline;}
-    .gift-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;}
-    .gift-reserved{
-      font-size:11px;color:#166534;background:#dcfce7;
-      border-radius:999px;padding:2px 8px;
-    }
-    .gift-image{
-  width:100%;
-  border-radius:10px;
-  object-fit:cover;
-  max-height:150px;
-}
-  </style>
+  }
+
+  /* карточка и таблица авто на ширину секции */
+  #cars .card{
+    width:100%;
+    max-width:none;
+  }
+
+  #cars .table-wrapper{
+    width:100%;
+    overflow-x:auto;
+  }
+
+  #cars table{
+    width:100%;
+    min-width:980px;  /* чтобы колонки не становились кашей */
+    table-layout:auto;
+  }
+
+  #cars th,
+  #cars td{
+    white-space:nowrap;
+  }
+</style>
 </head>
 <body>
 <header>
@@ -582,68 +694,115 @@
         <button class="btn-ghost btn-sm" type="button" id="resetCarFormBtn">Очистить форму</button>
       </div>
 
-      <form id="carForm">
-        <div class="row">
-          <div>
-            <label for="carDate">Дата</label>
-            <input type="date" id="carDate" required />
-          </div>
-          <div>
-            <label for="carModel">Модель</label>
-            <input list="modelList" id="carModel" required placeholder="BMW 530i, Kia K5..." />
-            <datalist id="modelList"></datalist>
-          </div>
-          <div>
-            <label for="carYear">Год</label>
-            <input type="number" id="carYear" placeholder="2022" />
-          </div>
-          <div>
-            <label for="carMileage">Пробег</label>
-            <input type="text" id="carMileage" placeholder="46 134 км" />
-          </div>
-        </div>
-
-        <div class="row" style="margin-top:6px;">
-          <div><label for="carCustomer">Заказчик</label><input type="text" id="carCustomer" /></div>
-          <div><label for="carPlate">Гос номер</label><input type="text" id="carPlate" /></div>
-          <div><label for="carDealer">Дилер</label><input type="text" id="carDealer" /></div>
-          <div><label for="carViewedBy">Кто смотрел</label><input type="text" id="carViewedBy" /></div>
-        </div>
-
-        <div class="row" style="margin-top:6px;">
-          <div><label for="carDeposit">Залог</label><input type="text" id="carDeposit" /></div>
-          <div><label for="carPrice">Цена</label><input type="text" id="carPrice" /></div>
-          <div><label for="carFreight">Фрахт</label><input type="text" id="carFreight" /></div>
-          <div>
-            <label for="carStatus">Статус</label>
-            <select id="carStatus" required>
-              <option value="">Не выбрано</option>
-              <option value="deposit">1. Внесли залог</option>
-              <option value="bought">2. Выкуплен</option>
-              <option value="shipped">3. Отправлен</option>
-              <option value="docs">4. Документы бухгалтеру</option>
-              <option value="tax">5. Возврат получен</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row" style="margin-top:6px;">
-          <div><label for="carDeclaration">Декларация</label><input type="text" id="carDeclaration" /></div>
-          <div><label for="carMalso">Мальсо</label><input type="text" id="carMalso" /></div>
-          <div><label for="carTaxon">Таксон</label><input type="text" id="carTaxon" /></div>
-          <div><label for="carFuel">Заправка</label><input type="text" id="carFuel" /></div>
-        </div>
-
-        <div class="row" style="margin-top:6px;">
-          <div><label for="carTax">Налог</label><input type="text" id="carTax" /></div>
-          <div><label for="carTO">ТО</label><input type="text" id="carTO" /></div>
-          <div style="display:flex;align-items:flex-end;justify-content:flex-end;">
-            <button class="btn btn-sm" type="submit" id="carSubmitBtn">💾 Сохранить авто</button>
-          </div>
-        </div>
-      </form>
+      <form id="carForm" class="car-form">
+  <!-- 1-я строка: дата / модель / VIN / год -->
+  <div class="row">
+    <div>
+      <label for="carDate">Дата</label>
+      <input type="date" id="carDate" required />
     </div>
+    <div>
+      <label for="carModel">Модель</label>
+      <input list="modelList" id="carModel" required placeholder="BMW 530i, Kia K5..." />
+      <datalist id="modelList"></datalist>
+    </div>
+    <div>
+      <label for="carVin">VIN CODE</label>
+      <input type="text" id="carVin" placeholder="например, WBA3A91060F123456" />
+    </div>
+    <div>
+      <label for="carYear">Год</label>
+      <input type="number" id="carYear" placeholder="2022" />
+    </div>
+  </div>
 
+  <!-- 2-я строка: пробег / заказчик / гос номер / дилер -->
+  <div class="row" style="margin-top:6px;">
+    <div>
+      <label for="carMileage">Пробег</label>
+      <input type="text" id="carMileage" placeholder="46 134 км" />
+    </div>
+    <div>
+      <label for="carCustomer">Заказчик</label>
+      <input type="text" id="carCustomer" />
+    </div>
+    <div>
+      <label for="carPlate">Гос номер</label>
+      <input type="text" id="carPlate" />
+    </div>
+    <div>
+      <label for="carDealer">Дилер</label>
+      <input type="text" id="carDealer" />
+    </div>
+  </div>
+
+  <!-- 3-я строка: кто смотрел / залог / цена / фрахт -->
+  <div class="row" style="margin-top:6px;">
+    <div>
+      <label for="carViewedBy">Кто смотрел</label>
+      <input type="text" id="carViewedBy" />
+    </div>
+    <div>
+      <label for="carDeposit">Залог</label>
+      <input type="text" id="carDeposit" />
+    </div>
+    <div>
+      <label for="carPrice">Цена</label>
+      <input type="text" id="carPrice" />
+    </div>
+    <div>
+      <label for="carFreight">Фрахт</label>
+      <input type="text" id="carFreight" />
+    </div>
+  </div>
+
+  <!-- 4-я строка: статус / декларация / мальсо / таксон -->
+  <div class="row" style="margin-top:6px;">
+    <div>
+      <label for="carStatus">Статус</label>
+      <select id="carStatus" required>
+        <option value="">Не выбрано</option>
+        <option value="deposit">1. Внесли залог</option>
+        <option value="bought">2. Выкуплен</option>
+        <option value="shipped">3. Отправлен</option>
+        <option value="docs">4. Документы бухгалтеру</option>
+        <option value="tax">5. Возврат получен</option>
+      </select>
+    </div>
+    <div>
+      <label for="carDeclaration">Декларация</label>
+      <input type="text" id="carDeclaration" />
+    </div>
+    <div>
+      <label for="carMalso">Мальсо</label>
+      <input type="text" id="carMalso" />
+    </div>
+    <div>
+      <label for="carTaxon">Таксон</label>
+      <input type="text" id="carTaxon" />
+    </div>
+  </div>
+
+  <!-- 5-я строка: заправка / налог / ТО / кнопка -->
+  <div class="row" style="margin-top:6px;">
+    <div>
+      <label for="carFuel">Заправка</label>
+      <input type="text" id="carFuel" />
+    </div>
+    <div>
+      <label for="carTax">Налог</label>
+      <input type="text" id="carTax" />
+    </div>
+    <div>
+      <label for="carTO">ТО</label>
+      <input type="text" id="carTO" />
+    </div>
+    <div style="display:flex;align-items:flex-end;justify-content:flex-end;">
+      <button class="btn btn-sm" type="submit" id="carSubmitBtn">💾 Сохранить авто</button>
+    </div>
+  </div>
+</form>
+    </div>
     <div class="card">
     <div class="card-header">
   <div>
@@ -671,12 +830,12 @@
       <div class="table-wrapper">
         <table>
           <thead>
-            <tr>
-              <th>#</th><th>Дата</th><th>Модель</th><th>Год</th><th>Пробег</th>
-              <th>Заказчик</th><th>Гос номер</th><th>Дилер</th><th>Кто смотрел</th>
-              <th>Залог</th><th>Цена</th><th>Фрахт</th><th>Статус</th>
-              <th>Декл.</th><th>Мальсо</th><th>Таксон</th><th>Заправка</th><th>Налог</th><th>ТО</th><th>Действия</th>
-            </tr>
+           <tr>
+  <th>#</th><th>Дата</th><th>Модель</th><th>VIN</th><th>Год</th><th>Пробег</th>
+  <th>Заказчик</th><th>Гос номер</th><th>Дилер</th><th>Кто смотрел</th>
+  <th>Залог</th><th>Цена</th><th>Фрахт</th><th>Статус</th>
+  <th>Декл.</th><th>Мальсо</th><th>Таксон</th><th>Заправка</th><th>Налог</th><th>ТО</th><th>Действия</th>
+</tr>
           </thead>
           <tbody id="carTableBody"></tbody>
         </table>
@@ -1691,6 +1850,7 @@ pointsInfoTrigger.addEventListener("click", () => {
 const carForm = document.getElementById("carForm");
 const carDate = document.getElementById("carDate");
 const carModel = document.getElementById("carModel");
+const carVin = document.getElementById("carVin");
 const carYear = document.getElementById("carYear");
 const carMileage = document.getElementById("carMileage");
 const carCustomer = document.getElementById("carCustomer");
@@ -1730,6 +1890,7 @@ function resetCarForm() {
   carEditingId = null;
   carDate.value = todayISO();
   carModel.value = "";
+  carVin.value = "";
   carYear.value = "";
   carMileage.value = "";
   carCustomer.value = "";
@@ -1773,10 +1934,11 @@ function formatKRW(inputEl) {
 
 carForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const obj = {
+    const obj = {
     id: carEditingId || carIdCounter++,
     date: carDate.value || todayISO(),
     model: carModel.value.trim(),
+    vin: carVin.value.trim().toUpperCase(),
     year: carYear.value.trim(),
     mileage: carMileage.value.trim(),
     customer: carCustomer.value.trim(),
@@ -1827,7 +1989,7 @@ function statusLabel(status) {
 function carMatchesSearch(c, query) {
   if (!query) return true;
   const fields = [
-    c.date, c.model, c.year, c.mileage, c.customer, c.plate, c.dealer,
+    c.date, c.model, c.vin, c.year, c.mileage, c.customer, c.plate, c.dealer,
     c.viewedBy, c.deposit, c.price, c.freight, c.declaration, c.malso,
     c.taxon, c.fuel, c.tax, c.to
   ];
@@ -1853,29 +2015,30 @@ function renderCarTable() {
     const tr = document.createElement("tr");
     const st = statusLabel(c.status);
     tr.innerHTML = `
-      <td>${idx + 1}</td>
-      <td>${c.date || ""}</td>
-      <td>${c.model || ""}</td>
-      <td>${c.year || ""}</td>
-      <td>${c.mileage || ""}</td>
-      <td>${c.customer || ""}</td>
-      <td>${c.plate || ""}</td>
-      <td>${c.dealer || ""}</td>
-      <td>${c.viewedBy || ""}</td>
-      <td>${c.deposit || ""}</td>
-      <td>${c.price || ""}</td>
-      <td>${c.freight || ""}</td>
-      <td><span class="status-pill ${st.cls}">${st.text}</span></td>
-      <td>${c.declaration || ""}</td>
-      <td>${c.malso || ""}</td>
-      <td>${c.taxon || ""}</td>
-      <td>${c.fuel || ""}</td>
-      <td>${c.tax || ""}</td>
-      <td>${c.to || ""}</td>
-      <td class="car-actions">
-        <button data-id="${c.id}" data-act="edit">Ред.</button>
-        <button data-id="${c.id}" data-act="del">Удл.</button>
-      </td>
+  <td>${idx + 1}</td>
+  <td>${c.date || ""}</td>
+  <td>${c.model || ""}</td>
+  <td>${c.vin || ""}</td>
+  <td>${c.year || ""}</td>
+  <td>${c.mileage || ""}</td>
+  <td>${c.customer || ""}</td>
+  <td>${c.plate || ""}</td>
+  <td>${c.dealer || ""}</td>
+  <td>${c.viewedBy || ""}</td>
+  <td>${c.deposit || ""}</td>
+  <td>${c.price || ""}</td>
+  <td>${c.freight || ""}</td>
+  <td><span class="status-pill ${st.cls}">${st.text}</span></td>
+  <td>${c.declaration || ""}</td>
+  <td>${c.malso || ""}</td>
+  <td>${c.taxon || ""}</td>
+  <td>${c.fuel || ""}</td>
+  <td>${c.tax || ""}</td>
+  <td>${c.to || ""}</td>
+  <td class="car-actions">
+    <button data-id="${c.id}" data-act="edit">Ред.</button>
+    <button data-id="${c.id}" data-act="del">Удл.</button>
+  </td>
     `;
     carTableBody.appendChild(tr);
   });
@@ -1900,6 +2063,7 @@ carTableBody.addEventListener("click", (e) => {
     carEditingId = id;
     carDate.value = car.date || todayISO();
     carModel.value = car.model || "";
+    carVin.value = car.vin || "";
     carYear.value = car.year || "";
     carMileage.value = car.mileage || "";
     carCustomer.value = car.customer || "";
